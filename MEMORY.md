@@ -1,0 +1,137 @@
+# Memory — Outfit IA
+
+Contexto y decisiones del proyecto, para retomarlo sin empezar de cero.
+
+## Qué es
+App personal para armar outfits con la ropa del placard: camisas/remeras, pantalones, calzado y cintos. El resultado se muestra en un **maniquí con una descripción** del look.
+
+## Decisiones tomadas
+- **IA = Claude con la cuenta del usuario (desde v0.13):**
+  - App publicada como Artifact privado: https://claude.ai/artifact/WAHcqyDKHMDfTxtrnKeWr4. Capacidades: `sample` con imágenes y `downloads`.
+  - Llama a Claude con `claude.use('sample')`, model `claude-opus-5-5` (lo pidió el usuario) y modelTier `complex`. Funciones: `classifyBatchClaude()`, `interpretTextClaude()`, `comboWithClaude()`. Si algo falla, `claudeFail()` pasa a la IA local o frena.
+  - `it.aiColorName` = color que leyó Claude (no cuenta como corrección del usuario). `cname()` = colorName > aiColorName > medido.
+  - Respaldo: CLIP local cuando se abre como archivo.
+  - **Publicar:** `python tools/build_artifact.py` y después publicar `build/outfit-ia.html` (mismo file_path, así mantiene la URL). Los íconos van incrustados desde `tools/vendor` porque claude.ai bloquea los estilos externos.
+  - **Placard incluido:** `--seed copia.json` mete las prendas en la página (`#seed-placard`), y `loadSeed()` las carga una vez si no hay prendas. Hoy está publicada con la copia del 2026-11-01 (23 prendas). Al republicar sin `--seed`, la página ya no las trae, pero quedan en el navegador del usuario.
+  - Objetivo: usar modelos avanzados con la suscripción de Claude, sin pagar API y sin tocar el frontend.
+- **Sin API key.** La IA corre en el navegador: CLIP (`Xenova/clip-vit-base-patch32`) con `@huggingface/transformers@3.5.1` desde jsDelivr.
+  - Se descarga una vez y es gratis.
+  - Sin internet, el tipo de prenda se elige a mano.
+- **Qué hace cada parte:**
+  - **IA:** tipo de prenda (remera, camisa, chomba, buzo, sweater / jean, chino, vestir, jogger, bermuda / zapatillas, zapatos, mocasines, botas / cinto de cuero o de tela) y dibujo (liso, rayas, cuadros, estampado).
+  - **Código propio:** el color, medido con k-means sobre los píxeles.
+- **Cuándo corre:**
+  - El análisis, al subir la foto (una vez por prenda).
+  - Las recomendaciones, cada vez que se piden, sobre el placard completo. Nunca quedan desactualizadas.
+- **Motor de estilo por reglas** (`scoreOutfit`):
+  - Color, textura, contraste y cinto igual al calzado.
+  - Formalidad por tipo (0 a 3), comparada con la de la ocasión (`TARGET`).
+- **Disponibilidad real:** el usuario manda ropa a lavar, así que existe `item.washing` (fecha o null). Las prendas que se están lavando nunca entran en los looks.
+- **Prenda elegida:** el usuario suele decir "hoy quiero usar esta camisa". `pinned` (un `TodaySet`) guarda como mucho una prenda por categoría y el look se arma alrededor de esa prenda. Se guarda solo en localStorage (`freestyle-hoy`) con la fecha y vence al cambiar el día.
+- **Corrección humana manda (desde v0.6):**
+  - `confirmed` marca una prenda revisada.
+  - `colorName` es el nombre que eligió el usuario en la paleta (`CLOTH_COLORS`). `cname(it)` lo usa siempre antes que el color medido.
+  - `manual` y `manualTex` evitan que la IA pise lo que corrigió el usuario.
+  - La categoría `pendiente` es una foto subida sin categoría que espera a la IA.
+- **Texto libre (desde v0.7):**
+  - `parseDesc()` con `TYPE_WORDS`, `COLOR_WORDS` y `TEX_WORDS` (regex sobre texto sin tildes, de lo más específico a lo más general) y `applyDesc()`.
+  - Campos: `customType` y `customG` (nombre propio, por ejemplo "pantalón cargo", con la formalidad del tipo base) y `note` (el texto tal cual).
+  - `T(it)` devuelve el nombre propio si existe. Elegir un tipo de la lista borra `customType`.
+  - Para sumar sinónimos, agregarlos a esas listas.
+- **Variedad (desde v0.6):**
+  - El usuario se quejó de que siempre recomendaba las mismas zapatillas.
+  - Por eso hay topes por prenda en las 6 sugerencias y un historial (`wornLog`, localStorage `freestyle-historial`) que resta puntos a lo usado hace poco.
+- **Fondo animado:** lo pidió el usuario explícitamente, aunque la skill dice "fondos planos" (manda el usuario). Tiene que hacer alusión a la ropa: las líneas abstractas se rechazaron. Hoy son prendas en línea (Path2D) que flotan en el canvas `#threads`.
+- **Nombre:** Outfit IA (desde v0.8). El archivo y las claves internas (`freestyle` en IndexedDB y localStorage) no se renombran para no perder datos.
+- **Fotos al lado del maniquí:** el usuario lo considera MUY importante. Las fotos van a la altura de su parte del cuerpo (`lookFigure()`) en todas las cards de look.
+- **Golden set (desde v0.8):**
+  - `item.emb` es la huella CLIP normalizada; se saca de `clf.model(...).image_embeds`, sin descarga extra.
+  - `fromExamples()` usa los vecinos confirmados: adopta las etiquetas si el más parecido llega a 0.9 de coseno y los votos coinciden al 60%.
+  - `item.photoIssues` guarda los motivos para cambiar una foto.
+- **Variedad (desde v0.9.1):** se deduplica el mismo look con distinto cinto, hay un desempate diario (`seeded()`, sin tocar el puntaje) y un tope de 2 apariciones por prenda.
+  - **NO adivinar:** el usuario rechazó que se bajen puntos sin que lo diga él. Solo `wornLog` (botón "Me lo pongo hoy") resta puntos, desde el día siguiente, y siempre con "(lo anotaste vos)".
+  - Hay Deshacer y se puede borrar el historial.
+  - Se eliminó `shownLog`.
+- **Golden set = todo lo que el usuario corrigió (desde v0.9):**
+  - `isGolden(it)`: confirmed, manual, manualTex, colorName o note. El usuario lo pidió explícito: su feedback escrito prenda por prenda es para calibrar la IA.
+  - `needsReview` = no es golden.
+- **Pareja arriba → pantalón (desde v0.9):** `TOP_PAIRS` en el motor. El bug era que al elegir cualquier camisa salía el mismo pantalón, zapato y cinto, porque había bonus fijos que no dependían de la camisa. Al tocar reglas, probar fijando cada camisa y ver que varíe el pantalón.
+- **Fotos de detalle (desde v0.9):**
+  - `item.details[]` = {img, swatch, color, texture}; no se muestran. `applyDetails()` recalcula color, textura y tela.
+  - `item.main` guarda lo medido en la foto entera; `item.measuredColor` es el color medido antes de las correcciones (sirve para el diagnóstico).
+  - Unión automática en la subida masiva: el primer plano tiene que venir justo después y tener un color parecido (distancia < 70).
+- **Guardar explícito (desde v0.10):** el usuario no entendía cuándo se guardaba.
+  - `reviewCard()` trabaja sobre un borrador `d` y solo `save()` copia `EDIT_FIELDS` a la prenda, la marca `confirmed` y la usa como ejemplo.
+  - `applyDesc()` ya no guarda nada.
+  - Las cards del placard no editan: tienen Corregir, que abre la misma card con Guardar.
+  - Las etiquetas visibles son "IA, N% segura", "Por tus ejemplos" y "Revisada por vos".
+- **Conjunto (desde v0.11):**
+  - `combo` guarda la foto de cuerpo entero y las franjas `bands` (4 límites de 0 a 1).
+  - `analyzeCombo()` usa `analyze()` por franja + CLIP y busca parecido con el placard (coseno ≥ 0.85).
+  - `comboImprovements()` prueba cambiar cada parte por prendas disponibles del placard.
+  - No guarda nada en la base.
+- **Criterios (desde v0.11):** `renderCriteria()` los arma con TOP_PAIRS, NEUTRALS, CLOTH_COLORS, TYPES y TARGET. La lista de reglas con valores está escrita a mano: si se cambia `scoreOutfit()`, actualizarla también.
+- **Dibujo (desde v0.12):** `item.pattern`:
+  - Rayas: `{kind:'rayas', dir:'v'|'h'|'d', base:color|null, stripes:[{c,w}]}`. Cuadros: `{kind:'cuadros', colors, size}`.
+  - Se lee del texto con `parsePattern()`: colores en orden con `colorsIn()`; lo de antes de "rayas" es el fondo.
+  - Se dibuja con `colorPattern()`, se edita con `patternEditorHTML()` / `bindPatternEditor()` y se nombra con `patternLabel()`.
+  - El usuario describe sus prendas con mucho detalle (dirección, grosor y color de cada raya) y espera verlo igual en el maniquí.
+- **Reanálisis:** `ANALYSIS_V` (hoy 8). Al subirlo, `migrate()` vuelve a medir todo una vez, respeta lo corregido y la IA relee el resto.
+- **Responsive:** el usuario vio texto saliéndose de las cards. Hay que auditar con código en 390, 768, 1024 y 1280 px que ningún elemento supere el borde de su card.
+- **Un solo archivo** (`freestyle.html`). Los datos van en IndexedDB y el backup es en JSON.
+- **Sistema visual (desde v0.5):** se aplica la skill `landing-page-design` de github.com/elayadesign/ai-design-skills. Sus reglas:
+  - Solo Geist, sin itálicas ni pesos 800/900.
+  - Escala de texto de Tailwind con clases `heading-1…caption-5`.
+  - Espaciado `--s-25…--s-900` y radios de Tailwind.
+  - Fondos planos; degradado solo en el texto del título.
+  - Íconos Phosphor (`ph ph-…`).
+  - Curva `cubic-bezier(0.22,1,0.36,1)`, 500 ms para movimientos y 300 ms para hover. Animar solo transform y opacity.
+  - Textos sin guiones y en minúscula salvo la primera letra.
+  - Sin `alert` ni `confirm`.
+  - Fondos oscuros solo de la lista #181818 / #1F1F1F / #272727 / #313131.
+- **Maniquí (desde v0.5):**
+  - `limb()` arma brazos, mangas y piernas desde la misma línea central, para que nada asome.
+  - `item.swatch` es un recorte de tela de la foto (solo arriba y abajo) y se usa como textura. Si el usuario corrige el color (`colorManual`), se usa el color.
+  - El usuario rechazó el maniquí plano anterior: quiere que se vea realista.
+  - **Pantalón (desde v0.11.1):** se dibuja como UNA pieza (`limbSides()` + tiro en `CY=258`). Las piernas no se superponen: centros a 85 y 115 y ancho 30 arriba. Antes parecía una pollera.
+  - **Color en el maniquí:** si `colorCorrected(it)` (colorManual, o colorName distinto del color medido), se usa tu color con la textura de la foto en grises encima (soft-light). Si no, la tela real de la foto.
+- **Diseño:**
+  - Formato de página web: navbar, hero, secciones y footer.
+  - Diseños rechazados: crema + Playfair + terracota, Syne + etiquetas en monoespaciada, y Archivo + Figtree (lo reemplazó el sistema de la skill).
+- **Idioma:** español rioplatense (voseo). Las descripciones respetan el género y el número ("mocasines marrones", "camisa blanca").
+
+## Dónde está cada cosa en el código
+- `TYPES`: tipos de prenda (nombre, género, formalidad y etiqueta para la IA).
+- `analyze()`: color dominante + textura aproximada.
+- `getClip()`, `queueAI()`, `classify()`: IA local.
+- `scoreOutfit()`: reglas y puntaje.
+- `describe()` y `phrase()`: texto del look.
+- `mannequin()`: dibujo SVG del maniquí.
+- `renderLooks()`, `renderStage()`, `renderAlts()`: vista de looks.
+- `renderSlots()`, `openPicker()`, `anchor()`: elegir una prenda y armar el resto.
+- `setWashing()`: mandar al lavadero o volver.
+- `editorHTML()`, `bindEditor()`, `reviewCard()`, `renderReview()`, `openFix()`: corregir y revisar.
+- `renderRecos()`, `STAPLES`, `bestFor()`: qué comprar. `renderTips()` y `renderHistory()`.
+- `applyHistory()`, `wearLook()`: historial y variedad.
+- `wardrobeBg()`: fondo animado con prendas.
+- `lookFigure()`: maniquí con las fotos al costado.
+- `embedOf()`, `fromExamples()`, `queueEmbed()`: aprender del golden set. `photoReasons()`: fotos para cambiar.
+- `seeded()`: desempate diario. `renderWear()`, `unwearToday()`: anotar o deshacer Me lo pongo hoy.
+
+## Historial
+- **2026-10-31 · v0.1:** MVP con color, reglas y backup.
+- **2026-11-01 · v0.2:** textura, ocasión oficina y primer rediseño.
+- **2026-11-01 · v0.3:** formato de página web, maniquí con descripción, IA local para el tipo de prenda, reglas por formalidad y tipografías nuevas.
+- **2026-11-01 · v0.4:** lavadero (prendas no disponibles) y "elegí una prenda y armo el resto". La elección se recuerda durante el día.
+- **2026-11-01 · v0.13.1:** publicada con las 23 prendas del usuario incluidas; Claude completa el dibujo de las prendas revisadas desde sus notas.
+- **2026-11-01 · v0.13:** la IA pasa a ser Claude (Opus 5.5) con la cuenta del usuario vía Artifact; CLIP queda de respaldo local. Script de build.
+- **2026-11-01 · v0.12:** rayas y cuadros en detalle (dirección, grosor, colores, fondo) desde el texto o con opciones, dibujados así en el maniquí.
+- **2026-11-01 · v0.11.1:** pantalón de una pieza (sin efecto pollera) y el color corregido manda en el maniquí.
+- **2026-11-01 · v0.11:** pestaña Conjunto (foto de cuerpo entero con puntaje y mejoras) y sección de criterios.
+- **2026-11-01 · v0.10:** botón Guardar con borrador, texto en vivo sin Actualizar, card del placard simplificada, etiquetas claras con explicación.
+- **2026-11-01 · v0.9.1:** sin descuentos adivinados; Me lo pongo hoy descuenta desde el día siguiente y se puede deshacer o borrar.
+- **2026-11-01 · v0.9:** arreglo de camisa → mismo pantalón, placard con subir al final, borrar en todas las cards, repetidas, fotos de detalle, feedback escrito como golden set, diagnóstico y reanalizar todo.
+- **2026-11-01 · v0.8:** nombre Outfit IA, fondo con prendas, fotos a la altura del maniquí, miniatura en la corrección, aprendizaje del golden set, fotos para cambiar con motivo, arreglo de las prendas repetidas y auditoría responsive.
+- **2026-11-01 · v0.7:** texto libre con botón Actualizar, nombres propios de prendas y notas.
+- **2026-11-01 · v0.6:** fondo animado, subir varias fotos con IA, vistas Revisar y Recomendaciones, color crudo, ficha por prenda, variedad e historial.
+- **2026-11-01 · v0.5:** rediseño completo con la skill landing-page-design y maniquí realista con la tela de las fotos, sin brazos que asoman.

@@ -1,0 +1,14 @@
+# Fotos y datos personales: nunca al repositorio
+Photos-*/
+*.zip
+freestyle-backup-*.json
+
+# Versión armada para claude.ai (puede llevar el placard incluido con --seed)
+build/
+
+# Varios
+__pycache__/
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini

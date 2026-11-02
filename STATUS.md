@@ -1,0 +1,155 @@
+# Status — Outfit IA
+
+**Última actualización:** 2026-11-01
+**Versión:** v0.13.1
+
+**App con Claude:** https://claude.ai/artifact/WAHcqyDKHMDfTxtrnKeWr4 (privada, solo vos)
+
+## Hecho
+- [x] **Placard incluido en la versión de Claude** (v0.13.1): `build_artifact.py --seed` mete una copia exportada en la página para que se cargue sola la primera vez. Claude completa el dibujo de las prendas ya revisadas leyendo sus notas y fotos, sin tocar las correcciones.
+- [x] **La IA es Claude, con tu cuenta** (v0.13): publicada como Artifact privado en claude.ai, la app le pregunta a Claude con tu suscripción, sin API key. Pide Opus 5.5 y, si tu plan no lo permite, responde el modelo más capaz disponible.
+  - **Fotos:** hasta 4 prendas por consulta (foto entera más la de detalle). Devuelve categoría, tipo, nombre propio, color real corrigiendo la luz, textura y detalle de rayas o cuadros. Tus prendas revisadas van como ejemplos.
+  - **Texto:** al tocar Guardar, Claude interpreta tu descripción.
+  - **Conjunto:** Claude ubica hombros, cintura, tobillos y suela (ajusta las franjas), reconoce cada parte y dice cuál de tus prendas es.
+  - **El puntaje sigue siendo las mismas reglas fijas.** Claude solo "entiende" fotos y texto.
+  - Si Claude no está disponible (sin permiso o abierta como archivo), usa la IA local como antes. Si llegás al límite de uso, avisa y lo pendiente queda para revisar.
+  - La copia de seguridad en claude.ai se descarga con el permiso de la página.
+- [x] **Versión para publicar** (v0.13): `python tools/build_artifact.py` arma `build/outfit-ia.html` desde `freestyle.html`, con los íconos incrustados (claude.ai no deja cargarlos de afuera). Para actualizar la app publicada: correr el script y volver a publicar ese archivo.
+- [x] **Dibujo en detalle** (v0.12): las rayas tienen dirección (verticales, horizontales o diagonales), color y grosor (fina, media o gruesa) por raya, y fondo opcional; los cuadros tienen tamaño y hasta 3 colores.
+  - **Desde tu texto:** por ejemplo, "líneas celestes verticales gruesas con líneas verticales finas blancas" o "camisa blanca a rayas celestes finas" (lo que va antes de "rayas" es el fondo).
+  - **Desde la card de corrección:** opciones de dirección, fondo, raya 1 y raya 2 con su grosor (o tamaño y colores de los cuadros).
+  - **En el maniquí:** se dibuja exactamente así, con la textura de la foto suave encima.
+  - Sin detalle, las camisas a rayas van verticales y el resto horizontales.
+- [x] **Pantalón sin efecto pollera** (v0.11.1): antes era un bloque de cadera más ancho que las piernas, con las piernas superpuestas hasta la rodilla. Ahora es una sola pieza (cintura, tiro y dos piernas separadas desde la entrepierna), con sombra en la costura interna y volumen por pierna.
+- [x] **El color corregido manda en el maniquí** (v0.11.1): si corregiste el color, el maniquí usa tu color (con rayas, cuadros o estampado si lo marcaste) y suma la textura de la foto en grises, suave. Si no lo corregiste, sigue usando la tela real de la foto.
+- [x] **Pestaña Conjunto** (v0.11): sacás o subís una foto de cuerpo entero.
+  - La app la divide en tres franjas ajustables (arriba, pantalón, calzado).
+  - Mide el color de cada parte, la IA reconoce tipo y dibujo, y avisa si se parece a una prenda de tu placard ("Usar esa prenda").
+  - Muestra el puntaje con el porqué y "Para mejorarlo con tu ropa": los cambios de tu placard que más suben el puntaje, con su maniquí.
+  - Todo lo detectado se puede corregir y se recalcula al instante. No guarda nada.
+- [x] **Los criterios** (v0.11, en Cómo funciona): qué mira la IA y qué no, las 12 reglas de puntaje con sus valores, la paleta (neutros y colores fuertes), qué pantalón va con cada color de arriba y la formalidad de cada prenda y ocasión. Se arma con los mismos datos que usa el motor.
+- [x] **Botón Guardar** (v0.10): la corrección se hace sobre un borrador.
+  - Mientras editás se ve "Así va a quedar: …" y "Cambios sin guardar".
+  - Nada cambia hasta tocar **Guardar**, y después aparece "Guardado. Tus looks ya usan estos datos".
+  - Hay **Descartar cambios**, y si cerrás sin guardar se avisa.
+  - Las fotos (cambiar foto, foto de detalle) se guardan apenas se suben.
+- [x] **Sin botones Actualizar** (v0.10): el texto libre se interpreta en vivo ("Entendí: …") y se aplica con Guardar (o Enter).
+- [x] **Card del placard simplificada** (v0.10): muestra la ficha (tipo · color · textura · origen) y los botones Corregir, Usar hoy y Borrar. Todo se edita en un solo lugar, con Guardar.
+- [x] **Etiquetas claras** (v0.10): "IA, 87% segura", "Por tus ejemplos" y "Revisada por vos" (antes decía "Elegido por vos"). En Mi placard hay una explicación de cómo funciona guardar, qué hace reanalizar y qué significa cada etiqueta.
+- [x] **Ver mis looks / Reanalizar con la IA** (v0.10): botones en Mi placard. Los looks se recalculan solos al entrar; reanalizar solo relee lo que no revisaste.
+- [x] **Sin adivinar lo que te pusiste** (v0.9.1):
+  - Se eliminó el descuento automático a "lo que te mostré como principal".
+  - Solo cuenta "Me lo pongo hoy", y descuenta recién desde el día siguiente, con el texto "(lo anotaste vos)".
+  - Botón **Deshacer** en el look, y en Recomendaciones se puede borrar cada día del historial o el historial completo.
+  - Lo único que queda es un desempate diario entre looks con casi el mismo puntaje, que no cambia el puntaje que ves.
+- [x] **Arreglo "elijo una camisa y siempre me da lo mismo"** (v0.9):
+  - Las reglas no miraban el color de la camisa, y los bonus fijos "calzado marrón + azul marino" y "cinto igual al calzado" ganaban siempre.
+  - Ahora existe la tabla `TOP_PAIRS`, con qué pantalón va con cada color de arriba; esos bonus bajaron; y el calzado repite un tono de arriba.
+  - Prueba con 6 camisas: 4 pantalones distintos, y el calzado y el cinto cambian.
+- [x] **Mi placard reordenado** (v0.9): primero tu ropa para revisar y corregir; al final, la sección "Subir ropa" (zona grande que ordena la IA y botones por categoría).
+- [x] **Borrar desde cualquier card** (v0.9): botón Borrar con confirmación en el placard, en las prendas sin clasificar, en Revisar y en Corregir.
+- [x] **Prendas repetidas** (v0.9): las fotos con 96,5% o más de parecido aparecen en Revisar con tres opciones: borrar la segunda, usarla como detalle, o marcar que son distintas.
+- [x] **Fotos de detalle** (v0.9): primeros planos de la tela que no se muestran. Dan el color, el dibujo y la tela del maniquí.
+  - Se agregan con "Agregar foto de detalle".
+  - En la subida masiva se unen solas cuando el primer plano viene justo después de la foto entera y tiene un color parecido.
+- [x] **Tus correcciones escritas son golden set** (v0.9): toda prenda corregida (texto, tipo, color o textura) es un ejemplo para la IA; con texto, queda como revisada. La IA procesa primero tus ejemplos.
+- [x] **Diagnóstico "Por qué se equivoca la IA"** (v0.9): acierto en tipo, color y dibujo medido con tus correcciones, errores más comunes, y si las fotos influyen.
+- [x] **Reanalizar todo** (v0.9): automático una vez al abrir (versión de análisis 8) y con un botón en Revisar. Respeta lo que corregiste.
+- [x] **Nuevo nombre: Outfit IA** (v0.8). El archivo sigue siendo `freestyle.html` para no perder los datos guardados en el navegador.
+- [x] **Fondo animado con prendas** (v0.8): perchas, remeras, camisas, pantalones, zapatillas, cintos y buzos dibujados en línea, que suben y se balancean despacio. Reemplaza las líneas.
+- [x] **Fotos a la altura del maniquí** (v0.8): en el look principal, en Otras combinaciones y en Recomendaciones, cada foto va al costado de su parte del cuerpo (`lookFigure()`): torso, cintura, piernas y pies.
+- [x] **Miniatura en la card de corrección** (v0.8): en la computadora, la foto queda fija al costado mientras editás. En el celular hay un encabezado fijo con la miniatura y lo que dijo la IA.
+- [x] **Aprende de tus correcciones** (v0.8):
+  - Cada prenda confirmada guarda su huella (vector CLIP de 512 números).
+  - Las fotos nuevas se comparan primero con tu golden set: si se parecen al 90% o más, toman tus etiquetas.
+  - Botón "Volver a analizar" en Revisar.
+- [x] **Fotos para cambiar con motivo** (v0.8): se confunde con el fondo, sale muy chica, muy oscura o la IA no está segura. Aparecen arriba en Revisar y en Recomendaciones.
+- [x] **Arreglo de las prendas repetidas** (v0.8):
+  - El mismo look con distinto cinto contaba como dos.
+  - El look principal era siempre el mismo: ahora rota cada día entre looks parejos y baja lo que ya mostró como principal.
+  - Tope de 2 apariciones por prenda.
+  - Aviso visible cuando una prenda está fijada con "Usar hoy".
+- [x] **Auditoría responsive** (v0.8): ningún elemento sale de su card en 390, 721, 1024 ni 1280 px, en las 5 vistas y en el diálogo.
+- [x] **Texto libre con botón Actualizar** (v0.7): en Revisar, en Corregir y en cada tarjeta del placard. Se escribe, por ejemplo, "es vaquero, blanco roto tirando a beige" y se entiende **Pantalones · Jean · Crudo**.
+  - Reconoce categoría, tipo, color y textura con muchas formas de decirlo: vaquero, borcegos, suela, verde militar, gris topo, de lino, a rayas, escocés…
+  - Prendas que no están en las listas quedan con su nombre propio y la formalidad del tipo más parecido: pantalón cargo, short, borcegos, musculosa, camisaco, cárdigan.
+  - Lo que no entiende (por ejemplo "tiro recto") se guarda como nota y se muestra en la ficha.
+  - Colores nuevos en la paleta: terracota y verde agua.
+- [x] **Fondo animado** (v0.6): hilos que ondulan detrás de todas las vistas, en canvas. Se pausa con la pestaña oculta y queda quieto con "reducir movimiento".
+- [x] **Subir varias fotos** (v0.6): se suben sin elegir categoría, la IA decide si es arriba, pantalón, calzado o cinto, y el tipo. Sin internet, se elige la categoría en la tarjeta.
+- [x] **Vista Revisar** (v0.6):
+  - Tarjeta por prenda con lo que dijo la IA y su confianza.
+  - Se corrigen categoría, tipo, color (paleta de 26 colores de ropa o uno libre) y textura.
+  - Botón "Está bien así" y contador en la barra.
+  - También se abre desde cualquier prenda con "Corregir".
+- [x] **Color "crudo"** (blanco roto que tira a beige) y mejor diferencia entre jean y chino.
+- [x] **Ficha por prenda en el look** (v0.6): tipo, color, textura (a rayas, liso…) y si lo dijo la IA o vos.
+- [x] **Variedad** (v0.6): entre las 6 sugerencias, cada calzado aparece como máximo 2 veces y cada pantalón 3. El bonus al calzado blanco bajó.
+- [x] **Me lo pongo hoy** (v0.6): queda anotado en `freestyle-historial`. Lo usado baja puntos por unos días y el mismo look completo, por una semana.
+- [x] **Vista Recomendaciones** (v0.6):
+  - Qué comprar primero: se prueban 21 básicos contra todo tu placard y se ordenan por looks nuevos de 72 o más y por mejora en cada ocasión. Cada sugerencia tiene su maniquí.
+  - Fotos para mejorar, con botón para cambiar la foto.
+  - Historial de lo que usaste.
+- [x] **Cambiar foto** de una prenda sin perder lo que corregiste.
+- [x] **Rediseño completo con `landing-page-design`** (v0.5, de elayadesign/ai-design-skills):
+  - Una sola tipografía (Geist) con estilos con nombre (heading, title, body, button, caption).
+  - Espaciado y radios en tokens, y fondos planos.
+  - Degradado solo en el texto del título.
+  - Íconos Phosphor y una sola curva de movimiento (0.22, 1, 0.36, 1).
+  - Barra flotante con menú de pantalla completa en el celular.
+  - Las secciones aparecen al hacer scroll y la frase de Cómo funciona se ilumina palabra por palabra.
+  - Preguntas frecuentes y link para saltar al contenido.
+  - Borrar pide confirmación dentro de la tarjeta, sin ventanas del navegador.
+  - Puntaje en barra.
+- [x] **Maniquí realista** (v0.5):
+  - Miembros construidos desde una línea central. Las mangas y el pantalón usan la misma línea con más ancho, así **el brazo ya no sale de la ropa**.
+  - **La tela es la de tu foto:** se recorta una muestra del centro de la prenda al subirla.
+  - Volumen, pliegues en codos, rodillas y cintura, grano de tela y sombras entre capas.
+  - Calzado de cuero con brillo, pie de metal y cuerpo de fibra mate.
+- [x] **Lavadero** (v0.4): cada prenda se marca "en el lavadero" y queda excluida de los looks. Se guarda en la base y tiene un botón "Volvió todo del lavadero". Si falta una categoría completa, el aviso lo explica.
+- [x] **Armar desde una prenda** (v0.4):
+  - Casilleros "¿Ya sabés qué te querés poner?" (arriba / pantalón / calzado / cinto) con una ventana para elegir.
+  - Botón **Usar hoy** en cada tarjeta.
+  - La descripción arranca con "Armado alrededor de tu camisa…".
+  - Reemplaza el viejo "fijar".
+  - La elección se recuerda durante el día (localStorage `freestyle-hoy`). Vence a medianoche y se descarta si la prenda se manda a lavar o se borra.
+- [x] App en un solo archivo HTML, sin API key ni backend.
+- [x] **Formato de página web** (v0.3):
+  - Barra de navegación fija con tres secciones: Looks, Mi placard y Cómo funciona.
+  - Hero "¿Qué me pongo hoy?" y footer.
+- [x] **Maniquí** (v0.3): el look se dibuja en un maniquí SVG con los colores reales de cada prenda.
+  - Se dibuja la forma según el tipo: remera, camisa con cuello y botones, chomba, buzo con capucha o sweater.
+  - En el pantalón: jean con costuras, chino, vestir con raya, jogger o bermuda.
+  - En el calzado: zapatillas, zapatos, mocasines o botas.
+  - Se ven las rayas, los cuadros y los estampados.
+  - Las prendas aparecen con una animación de "vestido".
+- [x] **Descripción del look** (v0.3): texto con concordancia ("camisa azul marino, mocasines marrones…"), estilo, para cuándo sirve y un consejo (camisa adentro o afuera).
+- [x] **IA local para el tipo de prenda** (v0.3): modelo CLIP corriendo en el navegador con transformers.js.
+  - No necesita API key.
+  - Se descarga una vez (unos 150 MB) y después queda en el navegador.
+  - Detecta el tipo de prenda y si es lisa, a rayas, a cuadros o estampada.
+  - Sin internet pasa a modo manual.
+- [x] Motor de reglas por **tipo + formalidad**: camisa + jean = smart casual, jogger + zapato = no, etc. Cada ocasión tiene un nivel de formalidad objetivo.
+- [x] Ocasiones: casual, oficina, elegante y deportivo.
+- [x] Color dominante local (k-means) y corrección manual de tipo, color y textura.
+- [x] Fijar prenda, "Sorprendeme" y opción con o sin cinto.
+- [x] Guardado automático en IndexedDB y backup en JSON.
+- [x] Tipografías nuevas: Archivo (títulos) y Figtree (texto). Botones tipo píldora más grandes.
+- [x] Modo claro/oscuro y adaptado al celular.
+- [x] Probado:
+  - La IA corre de punta a punta con imágenes de prueba.
+  - Las ocasiones dan resultados coherentes.
+  - La descripción sale bien escrita.
+
+## Pendiente / ideas
+- [ ] **Probar con fotos reales** y ajustar umbrales de color, textura e IA.
+- [ ] Abrigos (campera, saco) como capa extra en el maniquí.
+- [ ] Guardar looks favoritos.
+- [ ] Filtro por clima o temporada.
+- [ ] Historial de "qué usé cada día" para no repetir looks.
+
+## Limitaciones conocidas
+- La primera vez necesita internet para bajar el modelo de IA.
+- Con dibujos o fotos poco claras, la IA tiene baja confianza: revisá el tipo en la tarjeta.
+- El color falla si el fondo es del mismo color que la prenda.
+- Cada navegador tiene su propia base de datos.
