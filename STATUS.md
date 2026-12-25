@@ -1,11 +1,12 @@
 # Status — Outfit IA
 
-**Última actualización:** 2026-11-01
-**Versión:** v0.13.1
+**Última actualización:** 2026-12-25
+**Versión publicada:** `1797806829-c8e7` (20/12/2026)
 
 **App con Claude:** https://claude.ai/artifact/WAHcqyDKHMDfTxtrnKeWr4 (privada, solo vos)
 
 ## Hecho
+- [x] **Código sincronizado con lo publicado** (25/12/2026): los cambios de noviembre y diciembre se publicaron desde claude.ai y no estaban en el repo. `freestyle.html` se reconstruyó desde la versión publicada: ciclo de uso y lavado, Cómo lo uso, visor de fotos, sincronización entre dispositivos, links de compra y ofertas. `python tools/build_artifact.py` genera el mismo código que está publicado.
 - [x] **Placard incluido en la versión de Claude** (v0.13.1): `build_artifact.py --seed` mete una copia exportada en la página para que se cargue sola la primera vez. Claude completa el dibujo de las prendas ya revisadas leyendo sus notas y fotos, sin tocar las correcciones.
 - [x] **La IA es Claude, con tu cuenta** (v0.13): publicada como Artifact privado en claude.ai, la app le pregunta a Claude con tu suscripción, sin API key. Pide Opus 5.5 y, si tu plan no lo permite, responde el modelo más capaz disponible.
   - **Fotos:** hasta 4 prendas por consulta (foto entera más la de detalle). Devuelve categoría, tipo, nombre propio, color real corrigiendo la luz, textura y detalle de rayas o cuadros. Tus prendas revisadas van como ejemplos.

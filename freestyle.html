@@ -246,6 +246,22 @@ section.block{padding-block:var(--s-700) 0}
 .cat-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s-200);margin-bottom:var(--s-200);flex-wrap:wrap}
 .cat-head .t{display:flex;align-items:baseline;gap:var(--s-75)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s-200)}
+.subgroup{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--s-75);margin:var(--s-200) 0 0;padding-top:var(--s-100);border-top:1px solid var(--line)}
+.subgroup:first-child{margin-top:0;border-top:0;padding-top:0}
+.typechips{display:flex;flex-wrap:wrap;gap:var(--s-75)}
+.tchip{padding:4px 10px;border-radius:var(--r-full);background:var(--subtle)}
+.tchip.zero{opacity:.5}
+.fchip{display:inline-block;vertical-align:middle;border-radius:4px;border:1px solid var(--line);flex:none}
+.pcheck{display:block;color:#8a5a00;background:#FFF6E0;border-radius:var(--r-md,10px);padding:6px 8px;margin-top:4px}
+.pcheck .linkbtn{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.fprev{display:flex;gap:var(--s-100);align-items:center}
+.sync{display:flex;gap:6px;align-items:flex-start;margin-top:var(--s-100);padding:8px 10px;border-radius:var(--r-md,10px);background:var(--subtle);color:var(--muted)}
+.sync[data-ok='1']{color:#1d6b3a;background:#E8F5EC}
+.shop{display:flex;flex-wrap:wrap;gap:var(--s-75);align-items:center;margin-top:var(--s-100)}
+.oferta{display:grid;gap:var(--s-50);margin-top:var(--s-100);padding:var(--s-100) var(--s-200);border-radius:var(--r-lg);background:var(--accent-soft);border:1px solid var(--accent)}
+.oferta .top{display:flex;align-items:center;gap:var(--s-50);color:var(--accent)}
+.oferta .row{display:flex;flex-wrap:wrap;gap:var(--s-75);align-items:center}
+.fprev .fchip{border-radius:8px}
 .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2xl);padding:var(--s-75);display:flex;flex-direction:column;gap:var(--s-100);transition:transform var(--t-hover) var(--curve),border-color var(--t-hover) var(--curve)}
 .card.enter{animation:enter var(--t-layout) var(--curve) both;animation-delay:calc(var(--i,0) * 50ms)}
 .card:hover{transform:translateY(-2px)}
@@ -255,6 +271,11 @@ section.block{padding-block:var(--s-700) 0}
 .card:hover .photo img{transform:scale(1.04)}
 .card.washing .photo img{opacity:.35;filter:grayscale(1)}
 .card.washing .fields{opacity:.5}
+.card.dirty .photo img{opacity:.55;filter:saturate(.4)}
+.badge.dirty{background:#8a5a00;color:#fff}
+.wearset{display:flex;flex-wrap:wrap;gap:12px;margin-top:var(--s-100)}
+.wearset label{display:grid;gap:var(--s-25);color:var(--muted)}
+.wearset select{min-width:150px}
 .card .tools{position:absolute;top:var(--s-75);right:var(--s-75);display:flex;gap:var(--s-50)}
 .badge{position:absolute;left:var(--s-75);bottom:var(--s-75);display:flex;align-items:center;gap:var(--s-50);padding:var(--s-50) var(--s-75);border-radius:var(--r-full);background:rgba(10,10,10,.62);color:#fff;backdrop-filter:blur(8px)}
 .badge i{font-size:14px}
@@ -315,7 +336,7 @@ dialog[open]{animation:enter var(--t-layout) var(--curve)}
 .pick span{display:grid;padding:0 var(--s-50) var(--s-50)}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;justify-content:space-between;gap:var(--s-200);flex-wrap:wrap;padding-block:var(--s-300);color:var(--muted)}
-footer nav{display:flex;gap:var(--s-200)}
+footer nav{display:flex;flex-wrap:wrap;gap:var(--s-100) var(--s-200)}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:calc(var(--s-300) + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:var(--s-75);padding:var(--s-100) var(--s-200);border-radius:var(--r-full);background:var(--ink);color:var(--bg);max-width:calc(100% - 32px);transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:transform var(--t-layout) var(--curve),opacity var(--t-hover) var(--curve)}
@@ -547,6 +568,49 @@ main,footer{position:relative;z-index:1}
   .drop,.skeleton{min-height:240px}
 
 }
+
+/* ===== Cómo lo uso ===== */
+.help-index{display:flex;flex-wrap:wrap;gap:var(--s-75);margin-top:var(--s-200)}
+.help-index button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:var(--r-full);padding:8px 14px;cursor:pointer;font:inherit}
+.help-index button:hover{border-color:var(--ink)}
+.help-sec{margin-top:var(--s-600,48px);scroll-margin-top:96px}
+.tut{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-200)}
+.tut .step{gap:12px}
+.tut .step ul{margin:0;padding-left:1.1em;display:grid;gap:var(--s-50);color:var(--muted)}
+.tut .step .row{margin-top:auto}
+.iconlegend{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lg{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:var(--s-200)}
+.lg-ic{flex:none;min-width:40px;height:40px;padding:0 10px;border-radius:var(--r-full);display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--subtle);color:var(--ink);font-size:20px}
+.lg-ic.dark{background:rgba(10,10,10,.62);color:#fff}
+.lg-ic.acc{background:var(--accent);color:var(--accent-ink)}
+.lg-ic.dirty{background:#8a5a00;color:#fff}
+.lg-ic small{font-size:12px;font-weight:600}
+.lg div{display:grid;gap:2px}
+.cycle{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-100);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-2xl);padding:var(--s-300)}
+.cy-st{display:grid;gap:4px;padding:12px var(--s-200);border-radius:var(--r-xl);background:var(--subtle);min-width:150px}
+.cy-st b{display:flex;align-items:center;gap:6px}
+.cy-ar{display:grid;justify-items:center;color:var(--muted);text-align:center;max-width:150px}
+.cy-ar i{font-size:20px}
+.cy-note{flex-basis:100%;margin-top:var(--s-100)}
+@media (max-width:760px){.tut{grid-template-columns:1fr}.cycle{flex-direction:column;align-items:stretch}.cy-ar{max-width:none}.cy-ar i{transform:rotate(90deg)}}
+
+/* ===== Visor de foto: rotar y ver la textura de cerca ===== */
+.card .photo img.zoomable{cursor:zoom-in}
+.photo-open{position:absolute;left:8px;bottom:8px;display:none}
+.rot-ic{display:block}
+#viewDlg{width:min(1100px,calc(100% - 24px));max-height:calc(100vh - 24px);height:calc(100vh - 24px)}
+#viewDlg[open]{display:grid;grid-template-rows:auto 1fr auto}
+.view-stage{position:relative;overflow:auto;background:#111;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain;cursor:zoom-in}
+.view-stage.zoomed{cursor:grab}
+.view-stage.dragging{cursor:grabbing}
+.view-stage img{display:block;margin:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.view-bar{display:flex;flex-wrap:wrap;gap:var(--s-100);align-items:center;justify-content:space-between;padding:var(--s-150,12px) var(--s-200)}
+.view-bar .row{gap:var(--s-75)}
+.view-thumbs{display:flex;gap:var(--s-75);overflow-x:auto}
+.view-thumbs button{flex:none;width:56px;height:56px;border-radius:var(--r-md,10px);overflow:hidden;border:2px solid transparent;padding:0;background:var(--subtle);cursor:pointer}
+.view-thumbs button.on{border-color:var(--accent)}
+.view-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.zoom-lvl{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -562,6 +626,7 @@ main,footer{position:relative;z-index:1}
       <a href="#placard" data-view="placard">Mi placard</a>
       <a href="#revisar" data-view="revisar">Revisar<span class="nav-count hidden" data-count></span></a>
       <a href="#recos" data-view="recos">Recomendaciones</a>
+      <a href="#ayuda" data-view="ayuda">Cómo lo uso</a>
       <a href="#como" data-view="como">Cómo funciona</a>
     </div>
     <div class="ai caption-4" id="aiStatus" title="Reconocimiento de prendas con IA local"><span class="dot"></span><span class="lbl">IA local en espera</span></div>
@@ -574,6 +639,7 @@ main,footer{position:relative;z-index:1}
   <a href="#placard">Mi placard</a>
   <a href="#revisar">Revisar<span class="nav-count hidden" data-count></span></a>
   <a href="#recos">Recomendaciones</a>
+  <a href="#ayuda">Cómo lo uso</a>
   <a href="#como">Cómo funciona</a>
 </div>
 
@@ -636,6 +702,7 @@ main,footer{position:relative;z-index:1}
           <p class="title-2 muted">Esta es tu ropa. Revisá que cada prenda diga lo correcto y corregí lo que esté mal ahí mismo. Para cargar más, bajá hasta Subir ropa.</p>
           <div class="row"><a class="btn primary button-md" href="#looks"><i class="ph ph-t-shirt"></i> Ver mis looks</a><a class="btn button-md" href="#subir" id="toUpload"><i class="ph ph-arrow-down"></i> Subir ropa</a><button class="btn button-md" id="reanalyzeAll"><i class="ph ph-arrows-clockwise"></i> Reanalizar con la IA</button></div>
           <span class="stats caption-1" id="stats"></span>
+          <p class="sync caption-3" data-sync role="status"></p>
           <details class="legend"><summary class="caption-1">¿Cómo funciona guardar y qué significan las etiquetas?</summary>
             <ul class="body-6">
               <li><b>Corregir:</b> abre la prenda. Cambiás lo que quieras y tocás <b>Guardar</b>. Hasta ese momento no se guarda nada.</li>
@@ -658,8 +725,20 @@ main,footer{position:relative;z-index:1}
       </section>
       <div class="backup">
         <div class="copy">
+          <h2 class="heading-6">¿Cuántas veces la usás antes de lavarla?</h2>
+          <p class="body-6 muted">Cuando tocás Me lo pongo, cada prenda suma un uso. Al llegar a este número pasa a Usada y deja de aparecer en los looks y en los casilleros para elegir. Vuelve cuando tocás Ya está limpia.</p>
+          <div class="wearset caption-4">
+            <label>Camisas<select data-wl="t:camisa"><option value="1" selected>1 uso</option><option value="2">2 usos</option><option value="3">3 usos</option><option value="4">4 usos</option><option value="5">5 usos</option><option value="0">Nunca lo saco</option></select></label><label>Remeras<select data-wl="t:remera"><option value="1" selected>1 uso</option><option value="2">2 usos</option><option value="3">3 usos</option><option value="4">4 usos</option><option value="5">5 usos</option><option value="0">Nunca lo saco</option></select></label><label>Chombas<select data-wl="t:chomba"><option value="1" selected>1 uso</option><option value="2">2 usos</option><option value="3">3 usos</option><option value="4">4 usos</option><option value="5">5 usos</option><option value="0">Nunca lo saco</option></select></label><label>Buzos<select data-wl="t:buzo"><option value="1" selected>1 uso</option><option value="2">2 usos</option><option value="3">3 usos</option><option value="4">4 usos</option><option value="5">5 usos</option><option value="0">Nunca lo saco</option></select></label><label>Suéteres<select data-wl="t:sweater"><option value="1" selected>1 uso</option><option value="2">2 usos</option><option value="3">3 usos</option><option value="4">4 usos</option><option value="5">5 usos</option><option value="0">Nunca lo saco</option></select></label>
+            <label>Pantalones<select data-wl="abajo"><option value="1">1 uso</option><option value="2">2 usos</option><option value="3">3 usos</option><option value="4">4 usos</option><option value="5">5 usos</option><option value="0">Nunca lo saco</option></select></label>
+            <label>Calzado<select data-wl="calzado"><option value="0">Nunca lo saco</option><option value="1">1 uso</option><option value="2">2 usos</option></select></label>
+            <label>Cintos<select data-wl="cinto"><option value="0">Nunca lo saco</option><option value="1">1 uso</option></select></label>
+          </div>
+        </div>
+      </div>
+      <div class="backup">
+        <div class="copy">
           <h2 class="heading-6">Copia de seguridad</h2>
-          <p class="body-6 muted">Todo se guarda solo, en este navegador. Exportá un archivo cada tanto y guardalo en OneDrive para no perder tu placard.</p>
+          <p class="body-6 muted">Si compartís el link, cada persona ve su propio placard vacío, nunca el tuyo. Si entrás con tu cuenta de Claude, tu ropa se sincroniza sola entre tus dispositivos. Sin cuenta, para pasarla a otro celular o compu, Exportá copia acá e Importá copia allá.</p><p class="sync caption-3" id="syncStatus" data-sync></p>
         </div>
         <div class="row">
           <button class="btn button-sm" id="exportBtn"><i class="ph ph-download-simple"></i> Exportar copia</button>
@@ -698,6 +777,44 @@ main,footer{position:relative;z-index:1}
   </section>
 
   <!-- ================= CÓMO FUNCIONA ================= -->
+  <section class="view" id="view-ayuda" aria-label="Cómo lo uso">
+    <div class="wrap">
+      <div class="page-head"><div class="copy"><h1 class="heading-2">Cómo lo uso</h1><p class="title-2 muted">Todo lo que necesitás para usar Outfit IA, en cinco minutos.</p><div class="help-index body-5" role="navigation" aria-label="En esta página"><button data-jump="h-tut">Paso a paso</button><button data-jump="h-ciclo">Lavado</button><button data-jump="h-iconos">Qué significa cada ícono</button><button data-jump="h-prendas">Agregar y quitar ropa</button><button data-jump="faq">Preguntas frecuentes</button></div></div></div>
+      <section class="help-sec reveal" id="h-tut" aria-label="Paso a paso"><div class="section-head"><h2 class="heading-4">Paso a paso</h2></div><div class="tut"><div class="step"><span class="n body-4">1</span><h3 class="heading-6">Subí tu ropa</h3><ul class="body-6"><li>Andá a <b>Mi placard</b> y bajá hasta <b>Subir ropa</b>.</li><li>Una prenda por foto, estirada sobre un fondo liso. Podés elegir muchas fotos de una.</li><li>Si después de una foto subís un primer plano de la misma tela, se toma como foto de detalle.</li><li>No hace falta actualizar: aparece al instante y la IA la ordena sola.</li></ul><div class="row"><a class="btn button-sm" href="#subir"><i class="ph ph-upload-simple"></i> Subir ropa</a></div></div><div class="step"><span class="n body-4">2</span><h3 class="heading-6">Revisá lo que leyó la IA</h3><ul class="body-6"><li>Cada tarjeta dice qué detectó: tipo, color y dibujo.</li><li>Si algo está mal, tocá <b>Corregir</b>. Lo que corregís queda marcado como Revisada por vos y la IA aprende de eso.</li><li>En <b>Revisar</b> tenés juntas las prendas que todavía no confirmaste.</li></ul><div class="row"><a class="btn button-sm" href="#revisar"><i class="ph ph-pencil-simple"></i> Ir a Revisar</a></div></div><div class="step"><span class="n body-4">3</span><h3 class="heading-6">Pedí tu look</h3><ul class="body-6"><li>En <b>Looks</b> elegí la ocasión y tocá <b>Armar mi look</b>.</li><li><b>Otra</b> pasa a la siguiente de las 6 mejores combinaciones.</li><li>¿Ya sabés qué te querés poner? Elegilo en un casillero (Arriba, Pantalón, Calzado, Cinto) o con <b>Usar hoy</b> en su tarjeta, y la app arma el resto.</li></ul><div class="row"><a class="btn button-sm" href="#looks"><i class="ph ph-t-shirt"></i> Ir a Looks</a></div></div><div class="step"><span class="n body-4">4</span><h3 class="heading-6">Anotá lo que te pusiste</h3><ul class="body-6"><li>Tocá <b>Me lo pongo</b> en el look que elegiste. Podés anotar varios looks en el día.</li><li>Lo que llegó a su límite de usos sale de las opciones en el momento: la camisa después de 1 uso, el pantalón después de 2.</li><li>Si te equivocaste, <b>Deshacer el último</b>.</li></ul></div><div class="step"><span class="n body-4">5</span><h3 class="heading-6">Lavá y devolvé</h3><ul class="body-6"><li>Lo usado queda con la etiqueta <b>Usada, para lavar</b>.</li><li>Si la mandás a lavar, tocá el <b>lavarropas</b> de su tarjeta.</li><li>Cuando esté limpia, tocá <b>Ya está limpia</b> y vuelve a aparecer en los looks.</li></ul><div class="row"><a class="btn button-sm" href="#placard"><i class="ph ph-washing-machine"></i> Ir a Mi placard</a></div></div><div class="step"><span class="n body-4">6</span><h3 class="heading-6">Guardá una copia</h3><ul class="body-6"><li>Todo se guarda solo, en este navegador.</li><li>En Mi placard, <b>Exportar copia</b> baja un archivo con tu ropa. Guardalo en tu nube.</li><li>Para usar la app en otro celular o compu, abrila ahí y tocá <b>Importar copia</b>.</li></ul></div></div></section>
+      <section class="help-sec reveal" id="h-ciclo" aria-label="Lavado"><div class="section-head"><h2 class="heading-4">El ciclo de una prenda</h2><p class="body-6 muted">Así sabe la app qué tenés limpio. Solo cambia cuando vos tocás algo.</p></div><div class="cycle body-5"><div class="cy-st"><b><i class="ph ph-check-circle"></i> Disponible</b><span class="caption-5 muted">Aparece en los looks</span></div><div class="cy-ar caption-4"><i class="ph ph-arrow-right"></i>Me lo pongo hasta llegar al límite</div><div class="cy-st"><b><i class="ph ph-t-shirt"></i> Usada</b><span class="caption-5 muted">No aparece en los looks</span></div><div class="cy-ar caption-4"><i class="ph ph-arrow-right"></i>Tocás el lavarropas</div><div class="cy-st"><b><i class="ph ph-washing-machine"></i> En el lavadero</b><span class="caption-5 muted">No aparece nunca</span></div><div class="cy-ar caption-4"><i class="ph ph-arrow-right"></i>Ya está limpia</div><div class="cy-st"><b><i class="ph ph-check-circle"></i> Disponible</b><span class="caption-5 muted">Usos de nuevo en cero</span></div><p class="cy-note caption-3 muted">Atajo: si la lavaste en casa, desde Usada tocás directo Ya está limpia.</p></div></section>
+      <section class="help-sec reveal" id="h-iconos" aria-label="Íconos"><div class="section-head"><h2 class="heading-4">Qué significa cada ícono</h2></div><div class="iconlegend"><div class="lg"><span class="lg-ic dark" aria-hidden="true"><i class="ph ph-washing-machine"></i></span><div><b class="body-4">Lavarropas</b><span class="body-6 muted">En la tarjeta: mandar la prenda al lavadero. Si ya está ahí, la devuelve limpia.</span></div></div><div class="lg"><span class="lg-ic acc" aria-hidden="true"><i class="ph ph-washing-machine"></i><small>En el lavadero</small></span><div><b class="body-4">En el lavadero</b><span class="body-6 muted">La prenda está lavándose: se ve gris y no aparece en ningún look.</span></div></div><div class="lg"><span class="lg-ic dirty" aria-hidden="true"><i class="ph ph-t-shirt"></i><small>Usada</small></span><div><b class="body-4">Usada, para lavar</b><span class="body-6 muted">Te la pusiste y llegó a su límite de usos. No aparece en los looks ni para elegir hasta que la marques limpia.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-check"></i></span><div><b class="body-4">Ya está limpia</b><span class="body-6 muted">Vuelve a estar disponible para los looks y empieza a contar usos de cero.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-arrow-right"></i></span><div><b class="body-4">Usar hoy / Elegida para hoy</b><span class="body-6 muted">Fija esa prenda: todos los looks de hoy la incluyen. Se suelta con la cruz del casillero.</span></div></div><div class="lg"><span class="lg-ic dark" aria-hidden="true"><svg class="rot-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span><div><b class="body-4">Rotar 90°</b><span class="body-6 muted">Gira la foto un cuarto de vuelta. Tocalo las veces que haga falta hasta que quede derecha.</span></div></div><div class="lg"><span class="lg-ic" aria-hidden="true"><i class="ph ph-magnifying-glass-plus"></i></span><div><b class="body-4">Tocar la foto</b><span class="body-6 muted">La abre grande. Tocá de nuevo para acercar (2x, 3x, 5x) y ver la textura; arrastrá para moverte.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-pencil-simple"></i></span><div><b class="body-4">Corregir</b><span class="body-6 muted">Cambiá tipo, color o dibujo, la foto principal, o agregá una foto de detalle.</span></div></div><div class="lg"><span class="lg-ic dark" aria-hidden="true"><i class="ph ph-trash"></i></span><div><b class="body-4">Borrar</b><span class="body-6 muted">Saca la prenda del placard para siempre. Pide confirmación.</span></div></div><div class="lg"><span class="lg-ic dark" aria-hidden="true"><i class="ph ph-user-check"></i></span><div><b class="body-4">Revisada por vos</b><span class="body-6 muted">Lo confirmaste o corregiste vos: la IA no lo cambia y lo usa como ejemplo.</span></div></div><div class="lg"><span class="lg-ic dark" aria-hidden="true"><i class="ph ph-sparkle"></i><small>IA 87%</small></span><div><b class="body-4">IA y porcentaje</b><span class="body-6 muted">Lo que detectó la IA y qué tan segura está. Si es bajo, conviene revisarla.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-shuffle"></i></span><div><b class="body-4">Otra</b><span class="body-6 muted">Muestra la siguiente de las mejores combinaciones.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-calendar-check"></i></span><div><b class="body-4">Me lo pongo</b><span class="body-6 muted">Anota que te pusiste ese look: suma un uso a cada prenda.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-arrow-counter-clockwise"></i></span><div><b class="body-4">Deshacer el último</b><span class="body-6 muted">Borra el último look que anotaste y devuelve esa ropa a las opciones.</span></div></div><div class="lg"><span class="lg-ic " aria-hidden="true"><i class="ph ph-arrows-clockwise"></i></span><div><b class="body-4">Reanalizar con la IA</b><span class="body-6 muted">La IA vuelve a mirar las fotos que no revisaste, usando tus correcciones.</span></div></div></div></section>
+      <section class="help-sec reveal" id="h-prendas" aria-label="Agregar y quitar ropa"><div class="section-head"><h2 class="heading-4">Agregar y quitar ropa</h2></div><div class="tut"><div class="step"><span class="n body-4"><i class="ph ph-plus"></i></span><h3 class="heading-6">Agregar una prenda</h3><ul class="body-6"><li>Mi placard &gt; Subir ropa &gt; tocá o arrastrá las fotos.</li><li>Si ya sabés qué es, usá los botones de abajo (Camisas, Remeras, Chombas, Buzos, Suéteres, Pantalones, Calzado, Cintos) y la IA respeta ese tipo.</li><li>Aparece enseguida, sin actualizar la página.</li></ul></div><div class="step"><span class="n body-4"><i class="ph ph-trash"></i></span><h3 class="heading-6">Quitar o cambiar una prenda</h3><ul class="body-6"><li><b>Borrar:</b> el tacho de la tarjeta, o Borrar, y confirmás.</li><li><b>Cambiar la foto:</b> Corregir &gt; Cambiar foto principal. Mantiene lo que ya corregiste.</li><li><b>Si salió repetida:</b> en Revisar te avisa de posibles prendas repetidas: borrás una o la usás como foto de detalle.</li></ul></div></div></section>
+      <section class="help-sec reveal" id="faq" aria-label="Preguntas frecuentes">
+        <div class="section-head"><h2 class="heading-4">Preguntas frecuentes</h2></div>
+        <div class="faq">
+          <details><summary class="title-2">En el celular no veo mi ropa, ¿por qué?<i class="ph ph-plus"></i></summary><p class="body-3">Si entrás con tu cuenta de Claude, tu ropa se sincroniza sola entre la compu y el celular: abrí primero la app en el dispositivo donde cargaste la ropa para que la suba, y después en el otro. Arriba de Mi placard dice Sincronizado cuando está todo al día. Se guarda en una parte privada que solo ves vos. Sin cuenta, la ropa queda solo en ese navegador: pasala con Exportar copia e Importar copia.</p></details>
+          <details><summary class="title-2">Ayer usé una camisa celeste, ¿por qué hoy no me sugiere la otra celeste?<i class="ph ph-plus"></i></summary><p class="body-3">Para que varíes. Si en los últimos días te pusiste una prenda, las que se le parecen (mismo tipo y mismo color, aunque una sea lisa y otra a rayas) bajan en los looks: mucho el mismo día, menos con los días. No desaparecen: si no hay otra opción, igual te las propone.</p></details>
+          <details><summary class="title-2">Subí una foto, ¿tengo que actualizar la página?<i class="ph ph-plus"></i></summary><p class="body-3">No. La prenda aparece en Mi placard apenas termina de cargarse, con la etiqueta IA ordenando. En unos segundos la IA dice qué es y queda lista para los looks, sin recargar nada. Si la IA no puede (por ejemplo, sin internet), te pide que elijas la categoría a mano.</p></details>
+          <details><summary class="title-2">¿Qué significa el ícono del lavarropas?<i class="ph ph-plus"></i></summary><p class="body-3">Es para mandar la prenda al lavadero. Mientras está ahí se ve gris, dice En el lavadero y no aparece en ningún look. Cuando la tengas limpia, tocá Ya está limpia (o el lavarropas de nuevo) y vuelve a estar disponible.</p></details>
+          <details><summary class="title-2">¿Por qué no me aparece una camisa en los looks?<i class="ph ph-plus"></i></summary><p class="body-3">Puede estar Usada (te la pusiste y llegó a su límite de usos), En el lavadero, o puede que hayas elegido otra camisa para hoy en el casillero Arriba. Fijate su etiqueta en Mi placard.</p></details>
+          <details><summary class="title-2">Quiero volver a ponerme una camisa usada, ¿cómo hago?<i class="ph ph-plus"></i></summary><p class="body-3">Lo usado y lo que está en el lavadero no aparece en Looks, ni en los looks armados ni en los casilleros para elegir. Si igual te la querés poner, andá a Mi placard, tocá Ya está limpia en su tarjeta y vuelve a aparecer.</p></details>
+          <details><summary class="title-2">¿Puedo anotar varios looks en el mismo día?<i class="ph ph-plus"></i></summary><p class="body-3">Sí. Tocá Me lo pongo cada vez que te cambies. Si te equivocaste, Deshacer el último borra solo ese.</p></details>
+          <details><summary class="title-2">¿Cómo cambio cuántas veces uso un pantalón antes de lavarlo?<i class="ph ph-plus"></i></summary><p class="body-3">En Mi placard, abajo de todo, en ¿Cuántas veces la usás antes de lavarla?. Por defecto: camisas, remeras y chombas 1 uso; buzos y suéteres 3; pantalones 2; calzado y cintos nunca.</p></details>
+          <details><summary class="title-2">¿Cómo borro una prenda?<i class="ph ph-plus"></i></summary><p class="body-3">En su tarjeta de Mi placard tocá el tacho (arriba a la derecha de la foto) o Borrar, y confirmá. No se puede deshacer, así que si tenés dudas exportá una copia antes.</p></details>
+          <details><summary class="title-2">La foto salió acostada o quiero ver la tela de cerca<i class="ph ph-plus"></i></summary><p class="body-3">Tocá el botón de rotar (la flecha en círculo, arriba de la foto) y gira 90° cada vez. Para ver la textura, tocá la foto: se abre grande; tocá de nuevo para acercar hasta 5x y arrastrá para recorrerla. Ahí también podés pasar a las fotos de detalle y rotarlas.</p></details>
+          <details><summary class="title-2">Saqué mal la foto, ¿la puedo cambiar sin borrar la prenda?<i class="ph ph-plus"></i></summary><p class="body-3">Sí. Tocá Corregir en su tarjeta y después Cambiar foto principal. También podés sumar un primer plano de la tela con Agregar foto de detalle, que ayuda a leer el color y las rayas.</p></details>
+          <details><summary class="title-2">¿Qué pasa si cierro la página o apago la compu?<i class="ph ph-plus"></i></summary><p class="body-3">Nada: todo se guarda solo en este navegador. Lo único que lo borra es limpiar los datos del navegador o usar una ventana privada, por eso conviene exportar una copia cada tanto.</p></details>
+          <details><summary class="title-2">¿Mis fotos se suben a algún lado?<i class="ph ph-plus"></i></summary><p class="body-3">No. Quedan guardadas en la base de datos interna de este navegador (IndexedDB). La IA también corre acá, en tu compu.</p></details>
+          <details><summary class="title-2">¿Necesito internet?<i class="ph ph-plus"></i></summary><p class="body-3">Solo la primera vez, para bajar el modelo de IA (unos 150 MB) y las tipografías. Después funciona igual. Sin conexión, el tipo de prenda lo elegís a mano.</p></details>
+          <details><summary class="title-2">¿Cuándo se actualizan las recomendaciones?<i class="ph ph-plus"></i></summary><p class="body-3">Cada vez que pedís un look. Outfit IA lee tu placard completo en ese momento, así que la ropa nueva aparece enseguida. Además, cada prenda que confirmás en Revisar le sirve a la IA como ejemplo para leer mejor las próximas fotos.</p></details>
+          <details><summary class="title-2">¿Qué pasa con la ropa que mandé a lavar?<i class="ph ph-plus"></i></summary><p class="body-3">Cuando anotás Me lo pongo, cada prenda suma un uso. La camisa pasa a Usada después de 1 uso y el pantalón después de 2 (lo cambiás en Mi placard). Lo usado no vuelve a aparecer, ni en los looks ni para elegir, hasta que lo marques limpio. Si la mandás a lavar, tocá el lavarropas; cuando esté limpia, tocá Ya está limpia y vuelve a estar disponible.</p></details>
+          <details><summary class="title-2">Si comparto el link, ¿ven mi ropa?<i class="ph ph-plus"></i></summary><p class="body-3">No. Tus fotos no viajan dentro de la página: quedan guardadas solo en tu navegador. Quien abra el link ve la app vacía y carga su propia ropa. Para pasar tu placard a otro dispositivo tuyo, usá Exportar copia e Importar copia.</p></details>
+          <details><summary class="title-2">¿Puedo elegir una prenda y que arme el resto?<i class="ph ph-plus"></i></summary><p class="body-3">Sí. Tocá un casillero en Looks o el botón Usar hoy de una tarjeta. La elección se recuerda todo el día.</p></details>
+          <details><summary class="title-2">¿Y si la IA se equivoca?<i class="ph ph-plus"></i></summary><p class="body-3">Cada tarjeta muestra qué detectó y con qué confianza. Cambiá el tipo, la textura o el color ahí mismo y queda guardado.</p></details>
+          <details><summary class="title-2">¿Cómo hago una copia de seguridad?<i class="ph ph-plus"></i></summary><p class="body-3">En Mi placard, tocá Exportar copia y guardá el archivo. Para recuperar todo, usá Importar copia.</p></details>
+        </div>
+      </section>
+      <section class="help-sec reveal" id="contacto" aria-label="Contacto"><div class="cycle body-5" style="justify-content:space-between">
+        <div style="display:grid;gap:4px"><h2 class="heading-5">¿Dudas, ideas o querés algo así para tu negocio?</h2><p class="body-6 muted">Outfit IA lo hizo César Riat. Escribime, te respondo.</p></div>
+        <div class="row"><a class="btn primary button-sm" href="mailto:criat@allaideas.com?subject=Outfit%20IA">criat@allaideas.com</a><a class="btn button-sm" href="https://cesarriat.com" target="_blank" rel="noopener">cesarriat.com <i class="ph ph-arrow-right"></i></a></div>
+      </div></section>
+    </div>
+  </section>
   <section class="view" id="view-como" aria-label="Cómo funciona">
     <div class="wrap">
       <div class="page-head">
@@ -717,26 +834,15 @@ main,footer{position:relative;z-index:1}
         <p class="heading-2" id="taglineText">Tu placard ya tiene buenos looks. Outfit IA los encuentra por vos, con la ropa que tenés limpia hoy.</p>
       </section>
       <section class="block" id="criterios" aria-label="Los criterios"></section>
-      <section class="reveal" id="faq" aria-label="Preguntas frecuentes" style="margin-top:var(--s-700)">
-        <div class="section-head"><h2 class="heading-4">Preguntas frecuentes</h2></div>
-        <div class="faq">
-          <details><summary class="title-2">¿Mis fotos se suben a algún lado?<i class="ph ph-plus"></i></summary><p class="body-3">No. Quedan guardadas en la base de datos interna de este navegador (IndexedDB). La IA también corre acá, en tu compu.</p></details>
-          <details><summary class="title-2">¿Necesito internet?<i class="ph ph-plus"></i></summary><p class="body-3">Solo la primera vez, para bajar el modelo de IA (unos 150 MB) y las tipografías. Después funciona igual. Sin conexión, el tipo de prenda lo elegís a mano.</p></details>
-          <details><summary class="title-2">¿Cuándo se actualizan las recomendaciones?<i class="ph ph-plus"></i></summary><p class="body-3">Cada vez que pedís un look. Outfit IA lee tu placard completo en ese momento, así que la ropa nueva aparece enseguida. Además, cada prenda que confirmás en Revisar le sirve a la IA como ejemplo para leer mejor las próximas fotos.</p></details>
-          <details><summary class="title-2">¿Qué pasa con la ropa que mandé a lavar?<i class="ph ph-plus"></i></summary><p class="body-3">Marcala con el lavarropas en su tarjeta. No aparece en ningún look hasta que toques Ya está limpia.</p></details>
-          <details><summary class="title-2">¿Puedo elegir una prenda y que arme el resto?<i class="ph ph-plus"></i></summary><p class="body-3">Sí. Tocá un casillero en Looks o el botón Usar hoy de una tarjeta. La elección se recuerda todo el día.</p></details>
-          <details><summary class="title-2">¿Y si la IA se equivoca?<i class="ph ph-plus"></i></summary><p class="body-3">Cada tarjeta muestra qué detectó y con qué confianza. Cambiá el tipo, la textura o el color ahí mismo y queda guardado.</p></details>
-          <details><summary class="title-2">¿Cómo hago una copia de seguridad?<i class="ph ph-plus"></i></summary><p class="body-3">En Mi placard, tocá Exportar copia y guardá el archivo. Para recuperar todo, usá Importar copia.</p></details>
-        </div>
-      </section>
+      <p class="body-5 muted" style="margin-top:var(--s-500)">¿Dudas sobre cómo usarla? Mirá <a href="#ayuda">Cómo lo uso</a>: tutorial, qué significa cada ícono y preguntas frecuentes.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap caption-2">
-    <span>Outfit IA, proyecto personal · <span id="footCount"></span></span>
-    <nav aria-label="Pie de página"><a href="#como" data-faq>Privacidad</a><a href="#placard">Copia de seguridad</a></nav>
+    <span>Outfit IA, hecho por César Riat · <span id="footCount"></span></span>
+    <nav aria-label="Pie de página"><a href="mailto:criat@allaideas.com"><i class="ph ph-info"></i> criat@allaideas.com</a><a href="https://cesarriat.com" target="_blank" rel="noopener">cesarriat.com</a><a href="#ayuda" data-faq>Ayuda y privacidad</a><a href="#placard">Copia de seguridad</a></nav>
   </div>
 </footer>
 
@@ -754,17 +860,31 @@ main,footer{position:relative;z-index:1}
 </dialog>
 <div class="toast body-5" id="toast" role="status"><i class="ph ph-check-circle"></i><span></span></div>
 
+<dialog id="viewDlg" aria-labelledby="viewTitle">
+  <div class="dlg-head"><h2 class="heading-5" id="viewTitle">Foto</h2><button class="icon-btn" id="viewClose" aria-label="Cerrar"><i class="ph ph-x"></i></button></div>
+  <div class="view-stage" id="viewStage" tabindex="0" aria-label="Foto ampliada. Tocá para acercar; arrastrá para moverte."><img id="viewImg" alt=""></div>
+  <div class="view-bar">
+    <div class="view-thumbs" id="viewThumbs" aria-label="Fotos de esta prenda"></div>
+    <div class="row">
+      <button class="btn button-sm" id="viewOut" aria-label="Alejar">−</button>
+      <span class="zoom-lvl caption-2" id="viewLvl">Ajustada</span>
+      <button class="btn button-sm" id="viewIn" aria-label="Acercar"><i class="ph ph-magnifying-glass-plus"></i></button>
+      <button class="btn button-sm" id="viewRot"><svg class="rot-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg> Rotar 90°</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="pickDlg" aria-labelledby="pickTitle">
   <div class="dlg-head"><h2 class="heading-5" id="pickTitle">Elegí una prenda</h2><button class="icon-btn" id="pickClose" aria-label="Cerrar"><i class="ph ph-x"></i></button></div>
   <div class="dlg-body"><div class="pick-grid" id="pickGrid"></div></div>
 </dialog>
 
+<!-- Tu ropa no viaja en la página: vive solo en el navegador de cada persona. -->
 <script>
 document.documentElement.classList.add('js');
 
 // ================= Datos base =================
 const CATS = [
-  {id:'arriba',  label:'Camisas y remeras', icon:'ph-t-shirt'},
+  {id:'arriba',  label:'Parte de arriba', icon:'ph-t-shirt'},
   {id:'abajo',   label:'Pantalones',        icon:'ph-pants'},
   {id:'calzado', label:'Calzado',           icon:'ph-sneaker'},
   {id:'cinto',   label:'Cintos',            icon:'ph-circle-dashed'},
@@ -772,11 +892,11 @@ const CATS = [
 // Tipos de prenda: nombre, género/número (para escribir bien la descripción), formalidad 0–3 y etiqueta para la IA
 const TYPES = {
   arriba:{
-    remera:  {n:'remera', g:'f', f:1,   ai:'a t-shirt'},
     camisa:  {n:'camisa', g:'f', f:3,   ai:'a button-up dress shirt with a collar'},
+    remera:  {n:'remera', g:'f', f:1,   ai:'a t-shirt'},
     chomba:  {n:'chomba', g:'f', f:2,   ai:'a polo shirt'},
     buzo:    {n:'buzo',   g:'m', f:.8,  ai:'a sweatshirt or hoodie'},
-    sweater: {n:'sweater',g:'m', f:2.2, ai:'a knit sweater'},
+    sweater: {n:'suéter', g:'m', f:2.2, ai:'a knit sweater'},
   },
   abajo:{
     jean:    {n:'jean',              g:'m', f:1.3, ai:'denim jeans with visible stitching and rivets'},
@@ -796,6 +916,11 @@ const TYPES = {
     tela: {n:'cinto de tela',  g:'m', f:1,   ai:'a canvas fabric belt'},
   },
 };
+// Cómo se llama cada grupo en Mi placard, en el casillero y en los botones de subir
+const TYPE_GROUP = {camisa:'Camisas', remera:'Remeras', chomba:'Chombas', buzo:'Buzos', sweater:'Suéteres',
+  jean:'Jeans', chino:'Chinos', vestir:'Pantalones de vestir', jogger:'Joggers', bermuda:'Bermudas',
+  zapatillas:'Zapatillas', zapatos:'Zapatos', mocasines:'Mocasines', botas:'Botas', cuero:'Cintos de cuero', tela:'Cintos de tela'};
+const TYPE_ICON = {};
 const TEXTURES = ['liso','texturado','rayas','cuadros','estampado'];
 const PATTERNED = new Set(['rayas','cuadros','estampado']);
 const PATTERN_AI = {liso:'a plain solid color garment', rayas:'a striped garment', cuadros:'a plaid or checkered garment', estampado:'a garment with a printed pattern or graphic'};
@@ -836,9 +961,122 @@ function dbAll(){
     catch(e){ res([]); }
   });
 }
-function dbPut(it){ try{ db && db.transaction('items','readwrite').objectStore('items').put(it); }catch(e){} }
-function dbDel(id){ try{ db && db.transaction('items','readwrite').objectStore('items').delete(id); }catch(e){} }
+function dbPut(it, fromCloud){ try{ db && db.transaction('items','readwrite').objectStore('items').put(it); }catch(e){} if(!fromCloud) Cloud.touch(it); }
+function dbDel(id, fromCloud){ try{ db && db.transaction('items','readwrite').objectStore('items').delete(id); }catch(e){} if(!fromCloud) Cloud.removed(id); }
 
+
+// ================= Tu ropa en todos tus dispositivos =================
+// Si entrás con tu cuenta de Claude, el placard se guarda en una parte privada de la base de datos de esta página
+// (data/users/<tu id>/): nadie más la puede leer, ni siquiera quien sea dueño de la página. Sin cuenta, queda solo en este navegador.
+const Cloud = (()=>{
+  let store=null, uid=null, ready=false, busy=false, timer=null, lastSync=0, stateTimer=null;
+  const LS = k => 'outfit-sync-'+k;
+  const lsGet = (k,d)=>{ try{ return JSON.parse(localStorage.getItem(LS(k))) ?? d; }catch(e){ return d; } };
+  const lsSet = (k,v)=>{ try{ localStorage.setItem(LS(k), JSON.stringify(v)); }catch(e){} };
+  let sigs = lsGet('sigs', {});          // huella de lo último sincronizado por prenda
+  let phSent = lsGet('ph', {});          // huella de cada foto ya subida
+  let dirty = new Set(lsGet('dirty', [])), gone = new Set(lsGet('gone', []));
+  const hash = str => { let h=0x811c9dc5; for(let i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36)+':'+str.length; };
+  const phSig = src => src ? hash(src.slice(0,64)+src.slice(-256)+src.length) : null;
+  // Fotos de una prenda: cada una en su propio documento (el límite es 256 KB por documento)
+  const photosOf = it => { const out = {m:it.img, s:it.swatch, ms:it.main?.swatch}; (it.details||[]).forEach((d,k)=>{ out['d'+k]=d.img; out['ds'+k]=d.swatch; }); for(const k in out) if(!out[k]) delete out[k]; return out; };
+  const strip = it => { const o = JSON.parse(JSON.stringify({...it, img:undefined, swatch:undefined, emb:undefined, upd:undefined, main: it.main ? {...it.main, swatch:undefined} : undefined, details:(it.details||[]).map(d=>({...d, img:undefined, swatch:undefined}))}));
+    o.phs = Object.fromEntries(Object.entries(photosOf(it)).map(([k,v])=>[k, phSig(v)])); return o; };
+  const sigOf = it => hash(JSON.stringify(strip(it)));
+  const status = (txt, ok) => document.querySelectorAll('[data-sync]').forEach(el=>{ el.innerHTML = `${icon(ok?'ph-check-circle':'ph-info')} <span>${txt}</span>`; el.dataset.ok = ok?'1':''; });
+  const when = t => { const m=Math.round((Date.now()-t)/60000); return m<1?'recién':m===1?'hace 1 minuto':m<60?`hace ${m} minutos`:'hace un rato'; };
+  const paint = () => ready ? status(`Sincronizado con tu cuenta de Claude ${lastSync?when(lastSync):''}. Tu ropa aparece en el celular y en la compu.`, true)
+                            : status('Tu ropa se guarda solo en este navegador. Para verla en otro dispositivo, entrá con tu cuenta de Claude o usá Exportar e Importar copia.', false);
+  const shrink = async src => { if(!src || src.length<240000) return src; const im=await loadImage(src), c=document.createElement('canvas'), k=Math.sqrt(220000/src.length);
+    c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext('2d').drawImage(im,0,0,c.width,c.height); return c.toDataURL('image/jpeg',.82); };
+  // Rutas: colecciones con cantidad impar de partes (data/users/<id>/sync/items), documentos con cantidad par
+  const col = name => store.doc(`data/users/${uid}/sync`).collection(name);
+  const stateDoc = () => store.doc(`data/users/${uid}/state`);
+  async function retry(fn){ for(let i=0;i<4;i++){ try{ return await fn(); }catch(e){ if(!['unavailable','resource_exhausted'].includes(e?.code) || i===3) throw e; await new Promise(r=>setTimeout(r, 800*(i+1)+Math.random()*500)); } } }
+
+  async function push(){
+    for(const id of [...gone]){ await retry(()=>col('items').doc(id).set({id, deleted:true, upd:Date.now()})); gone.delete(id); lsSet('gone',[...gone]); }
+    for(const id of [...dirty]){
+      const it = items.find(i=>i.id===id); if(!it){ dirty.delete(id); continue; }
+      const ph = photosOf(it);
+      for(const [k,src] of Object.entries(ph)){ const key=id+'_'+k, sg=phSig(src); if(phSent[key]===sg) continue;
+        const data = await shrink(src); await retry(()=>col('photos').doc(key).set({src:data})); phSent[key]=sg; lsSet('ph',phSent); }
+      const doc = strip(it); doc.upd = it.upd || Date.now();
+      await retry(()=>col('items').doc(id).set(doc));
+      sigs[id]=sigOf(it); dirty.delete(id); lsSet('sigs',sigs); lsSet('dirty',[...dirty]);
+    }
+  }
+  async function pull(){
+    const snap = await retry(()=>col('items').limit(1000).get());
+    let changed = false;
+    for(const d of snap.docs){
+      const r = d.data(); if(!r || !r.id) continue;
+      const loc = items.find(i=>i.id===r.id);
+      if(r.deleted){ if(loc && (loc.upd||0) <= r.upd && !dirty.has(r.id)){ items.splice(items.indexOf(loc),1); dbDel(r.id, true); pinned.delete(r.id); changed=true; } continue; }
+      if(loc && ((loc.upd||0) >= r.upd || dirty.has(r.id))) continue;
+      // Traer solo las fotos que cambiaron
+      const cur = loc ? photosOf(loc) : {}, got = {};
+      for(const [k,sg] of Object.entries(r.phs||{})){
+        if(cur[k] && phSig(cur[k])===sg){ got[k]=cur[k]; continue; }
+        const ps = await retry(()=>col('photos').doc(r.id+'_'+k).get()); if(ps.exists) got[k]=ps.data().src;
+      }
+      if(!got.m) continue;   // la foto todavía se está subiendo desde el otro dispositivo
+      const it = {...r}; delete it.phs;
+      it.img=got.m; it.swatch=got.s; if(it.main) it.main.swatch=got.ms;
+      it.details=(r.details||[]).map((dd,k)=>({...dd, img:got['d'+k], swatch:got['ds'+k]})).filter(dd=>dd.img);
+      if(loc?.emb) it.emb = loc.emb;
+      for(const k in got) phSent[r.id+'_'+k]=phSig(got[k]);
+      if(loc) items[items.indexOf(loc)] = it; else items.push(it);
+      sigs[it.id]=sigOf(it); dbPut(it, true); changed=true;
+    }
+    lsSet('sigs',sigs); lsSet('ph',phSent);
+    // Lo que usaste y tus límites de lavado
+    const st = await retry(()=>stateDoc().get());
+    const locUpd = lsGet('stateUpd', 0);
+    if(st.exists && st.data().upd > locUpd){ const v=st.data();
+      if(Array.isArray(v.wornLog)){ wornLog = v.wornLog; saveHist(wornLog, true); }
+      if(v.wearLimit){ Object.assign(wearLimit, v.wearLimit); try{ localStorage.setItem(WEAR_KEY, JSON.stringify(wearLimit)); }catch(e){} document.querySelectorAll('[data-wl]').forEach(s=>s.value=String(wearLimit[s.dataset.wl])); }
+      lsSet('stateUpd', v.upd); changed=true;
+    } else if(!st.exists || locUpd > (st.data()?.upd||0)) await pushState();
+    return changed;
+  }
+  async function pushState(){ const upd = lsGet('stateUpd', 0) || Date.now(); lsSet('stateUpd', upd);
+    await retry(()=>stateDoc().set({wornLog: wornLog.slice(0,60), wearLimit, upd})); }
+  async function sync(){
+    if(!ready || busy) return; busy=true; status('Sincronizando…', true);
+    try{
+      const changed = await pull(); await push();
+      lastSync = Date.now();
+      if(changed){ renderPlacard(); renderSlots(); if(location.hash.slice(1)==='looks'||!location.hash) renderLooks(false); refreshCurrent?.(); }
+      paint();
+    }catch(e){ console.warn('[sync]', e); status(e?.code==='quota_exceeded' ? 'No hay más espacio en la nube para fotos. Tu ropa sigue guardada en este dispositivo.' : 'No se pudo sincronizar ahora. Tu ropa sigue guardada en este dispositivo; reintento solo.', false); }
+    finally{ busy=false; }
+  }
+  return {
+    async start(){
+      paint();
+      try{
+        const [dbx, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+        if(!dbx || !user) return;
+        const id = await user.id(); if(!id) return;
+        if(user.can && (await user.can('data.write'))===false) return;
+        store=dbx; uid=id; ready=true;
+        // Todo lo que ya tenías en este dispositivo y nunca se subió
+        for(const it of items) if(sigs[it.id]!==sigOf(it)) dirty.add(it.id);
+        lsSet('dirty',[...dirty]);
+        await sync();
+        if(!lsGet('stateUpd',0)){ lsSet('stateUpd', Date.now()); await pushState().catch(()=>{}); }
+        document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') sync(); });
+        setInterval(()=>{ if(document.visibilityState==='visible') sync(); }, 90000);
+      }catch(e){ ready=false; paint(); }
+    },
+    touch(it){ if(sigs[it.id]===sigOf(it)) return; it.upd = Date.now(); try{ db && db.transaction('items','readwrite').objectStore('items').put(it); }catch(e){}
+      dirty.add(it.id); lsSet('dirty',[...dirty]); clearTimeout(timer); timer=setTimeout(sync, 2500); },
+    removed(id){ dirty.delete(id); gone.add(id); lsSet('gone',[...gone]); lsSet('dirty',[...dirty]); clearTimeout(timer); timer=setTimeout(sync, 1500); },
+    stateChanged(){ lsSet('stateUpd', Date.now()); if(!ready) return; clearTimeout(stateTimer); stateTimer=setTimeout(()=>pushState().catch(()=>{}), 1500); },
+    get on(){ return ready; }, sync,
+  };
+})();
 // ================= Color =================
 function rgbToHsl(r,g,b){
   r/=255; g/=255; b/=255;
@@ -1157,8 +1395,6 @@ function guessType(cat, color, texture){
 
 // ================= IA local (CLIP en el navegador, sin API key) =================
 let clipPromise = null, aiQueue = [], embedQueue = [], aiBusy = false, aiDisabled = false, tf = null;
-// Modo demo (?demo en la dirección): para mostrar la app sin usar IA ni gastar uso de Claude
-if(new URLSearchParams(location.search).has('demo')) aiDisabled = true;
 const aiFiles = {};
 function setAI(state, text){ const el=$('#aiStatus'); el.className='ai caption-4 '+state; el.querySelector('.lbl').textContent=text; el.title=text; }
 function getClip(){
@@ -1260,7 +1496,7 @@ function applyClaudeReading(it, r){
   }
   if((it.cat==='pendiente' || !it.manual) && TYPES[r.cat]) it.cat = r.cat;
   if(!it.manual && TYPES[it.cat]){
-    it.type = TYPES[it.cat][r.type] ? r.type : (TYPES[it.cat][it.type] ? it.type : guessType(it.cat,it.color,it.texture));
+    it.type = (it.typeHint && TYPES[it.cat][it.typeHint]) ? it.typeHint : TYPES[it.cat][r.type] ? r.type : (TYPES[it.cat][it.type] ? it.type : guessType(it.cat,it.color,it.texture));
     it.customType = r.customType ? String(r.customType).slice(0,40) : null; it.customG = it.customType ? guessG(it.customType) : null;
   }
   const col = validColor(r.color);
@@ -1456,11 +1692,23 @@ function renderPlacard(){
     const list = items.filter(i=>i.cat===cat.id);
     if(cat===PENDING_CAT && !list.length && !processing.pendiente) continue;
     const sec = document.createElement('section'); sec.className='cat'; sec.setAttribute('aria-label',cat.label);
-    sec.innerHTML = `<div class="cat-head"><div class="t"><h2 class="heading-5">${cat.label}</h2><span class="caption-2 muted">${plural(list.length,'prenda','prendas')}</span></div></div>
+    const summary = cat.id==='arriba' ? `<div class="typechips caption-3">${Object.keys(TYPES.arriba).map(t=>`<span class="tchip${list.some(i=>i.type===t)?'':' zero'}">${TYPE_GROUP[t]} <b>${list.filter(i=>i.type===t).length}</b></span>`).join('')}</div>` : '';
+    sec.innerHTML = `<div class="cat-head"><div class="t"><h2 class="heading-5">${cat.label}</h2><span class="caption-2 muted">${plural(list.length,'prenda','prendas')}</span></div>${summary}</div>
       ${list.length||processing[cat.id] ? '<div class="grid"></div>' : `<p class="body-6 muted">Todavía no cargaste nada acá. <a href="#subir">Subir ropa</a></p>`}`;
     const grid = sec.querySelector('.grid');
     if(grid){
-      list.forEach((it,i)=>grid.appendChild(itemCard(it,i)));
+      // Dentro de cada categoría, agrupado por tipo (Camisas, Remeras, Chombas, Buzos, Suéteres…)
+      const typesHere = TYPES[cat.id] ? Object.keys(TYPES[cat.id]).filter(t=>list.some(i=>i.type===t)) : [];
+      if(typesHere.length>1){
+        let n=0;
+        for(const t of typesHere){
+          const sub=list.filter(i=>i.type===t);
+          const h=document.createElement('h3'); h.className='subgroup title-2'; h.innerHTML=`${TYPE_GROUP[t]||cap(TYPES[cat.id][t].n)} <span class="caption-2 muted">${sub.length}</span>`;
+          grid.appendChild(h);
+          sub.forEach(it=>grid.appendChild(itemCard(it,n++)));
+        }
+        list.filter(i=>!typesHere.includes(i.type)).forEach(it=>grid.appendChild(itemCard(it,n++)));
+      } else list.forEach((it,i)=>grid.appendChild(itemCard(it,i)));
       for(let k=0;k<(processing[cat.id]||0);k++){
         const p=document.createElement('div'); p.className='skeleton';
         p.innerHTML='<div class="sk" style="aspect-ratio:1"></div><div class="sk" style="height:20px;width:60%"></div><div class="sk" style="height:32px"></div>';
@@ -1474,7 +1722,11 @@ function renderPlacard(){
   $('#washInfo').innerHTML = washing.length
     ? `<div class="washbar body-5">${icon('ph-washing-machine')} ${plural(washing.length,'prenda en el lavadero','prendas en el lavadero')}. No aparecen en los looks. <button class="btn button-sm" id="allBack">Volvió todo del lavadero</button></div>`
     : '';
-  const ab = $('#allBack'); if(ab) ab.onclick = ()=>{ washing.forEach(i=>{ i.washing=null; dbPut(i); }); renderPlacard(); toast('Todo volvió al placard'); };
+  const used = items.filter(isDirty);
+  if(used.length) $('#washInfo').innerHTML += `<div class="washbar body-5">${icon('ph-t-shirt')} ${plural(used.length,'prenda usada','prendas usadas')} esperando lavado. No aparecen en los looks ni para elegir. <button class="btn button-sm" id="usedWash">Mandar todo al lavadero</button> <button class="btn button-sm" id="usedClean">Ya está todo limpio</button></div>`;
+  const ab = $('#allBack'); if(ab) ab.onclick = ()=>{ washing.forEach(markClean); renderPlacard(); toast('Todo volvió al placard'); };
+  const uw = $('#usedWash'); if(uw) uw.onclick = ()=>{ used.forEach(i=>{ i.washing=new Date().toISOString(); pinned.delete(i.id); dbPut(i); }); renderPlacard(); toast('Al lavadero','ph-washing-machine'); };
+  const uc = $('#usedClean'); if(uc) uc.onclick = ()=>{ used.forEach(markClean); renderPlacard(); toast('Listo, todo disponible'); };
   $('#footCount').textContent = `${plural(items.length,'prenda','prendas')}${washing.length?`, ${washing.length} lavándose`:''}`;
   updateCounts();
 }
@@ -1486,6 +1738,7 @@ function updateCounts(){
 }
 function badgeHTML(it){
   if(it.washing) return `<span class="badge wash caption-3">${icon('ph-washing-machine')} En el lavadero</span>`;
+  if(isDirty(it)){ const n=wearsSince(it); return `<span class="badge dirty caption-3">${icon('ph-t-shirt')} Usada${n>1?` ${n} veces`:''}, para lavar</span>`; }
   if(it.confirmed || it.manual) return `<span class="badge caption-3" title="Lo revisaste o corregiste vos: la IA no lo cambia">${icon('ph-user-check')} Revisada por vos</span>`;
   if(it.ai) return `<span class="badge caption-3">${icon('ph-sparkle')} ${it.ai.by==='claude'?'Claude':'IA'} ${it.ai.conf}%</span>`;
   if(aiDisabled) return `<span class="badge caption-3">${icon('ph-warning-circle')} Revisá el tipo</span>`;
@@ -1493,12 +1746,14 @@ function badgeHTML(it){
 }
 function itemCard(it,i){
   const el = document.createElement('article');
-  el.className = 'card'+(pinned.has(it.id)?' chosen':'')+(it.washing?' washing':'')+(seen.has(it.id)?'':' enter');
+  const dirty = isDirty(it);
+  el.className = 'card'+(pinned.has(it.id)?' chosen':'')+(it.washing?' washing':'')+(dirty?' dirty':'')+(seen.has(it.id)?'':' enter');
   el.style.setProperty('--i',i); el.dataset.id = it.id; seen.add(it.id);
   if(it.cat==='pendiente') return pendingCard(it,i,el);
   const colorLabel = cname(it);
-  el.innerHTML = `<div class="photo"><img src="${it.img}" alt="${cap(T(it).n)} ${colorLabel}">
+  el.innerHTML = `<div class="photo"><img class="zoomable" src="${it.img}" alt="${cap(T(it).n)} ${colorLabel}" title="Ver la foto grande">
       <div class="tools">
+        <button class="icon-btn" aria-label="Rotar la foto 90 grados" title="Rotar 90°" data-a="rot"><svg class="rot-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
         <button class="icon-btn ${it.washing?'on':''}" aria-label="${it.washing?'Volvió del lavadero':'Mandar al lavadero'}" title="${it.washing?'Volvió del lavadero':'Mandar al lavadero'}" data-a="wash">${icon('ph-washing-machine')}</button>
         <button class="icon-btn" aria-label="Borrar prenda" title="Borrar" data-a="del">${icon('ph-trash')}</button>
       </div>${badgeHTML(it)}
@@ -1508,11 +1763,14 @@ function itemCard(it,i){
     <div class="use">
       <button class="btn button-sm" data-a="fix">${icon('ph-pencil-simple')} Corregir</button>
       <button class="btn button-sm danger-ghost" data-a="del2" aria-label="Borrar prenda">${icon('ph-trash')}<span class="lbl">Borrar</span></button>
-      ${it.washing
+      ${it.washing || dirty
         ? `<button class="btn button-sm wide" data-a="back">${icon('ph-check')} Ya está limpia</button>`
         : `<button class="btn button-sm wide ${pinned.has(it.id)?'primary':''}" data-a="use">${pinned.has(it.id)?'Elegida para hoy':'Usar hoy'} ${icon('ph-arrow-right')}</button>`}
     </div>`;
   el.querySelector('[data-a=fix]').onclick = ()=>openFix(it);
+  el.querySelector('img.zoomable').onclick = ()=>openViewer(it);
+  el.querySelector('[data-a=rot]').onclick = ()=>rotateItem(it, -1);
+  const pok = el.querySelector('[data-pok]'); if(pok) pok.onclick = ()=>{ it.patternOk = true; dbPut(it); refreshCard(it); refreshCurrent(); };
   el.querySelector('[data-a=del]').onclick = ()=>{ confirming=it.id; refreshCard(it); };
   const yes = el.querySelector('[data-a=yes]'), no = el.querySelector('[data-a=no]');
   if(yes) yes.onclick = ()=>{ confirming=null; deleteItem(it); };
@@ -1526,20 +1784,22 @@ function itemCard(it,i){
 // Foto que la IA todavía no ordenó (o que no pudo ordenar sin internet)
 function pendingCard(it,i,el){
   el.className='card'+(seen.has(it.id)?'':' enter'); el.style.setProperty('--i',i); el.dataset.id=it.id; seen.add(it.id);
-  el.innerHTML = `<div class="photo"><img src="${it.img}" alt="Prenda sin clasificar">
-      <div class="tools"><button class="icon-btn" aria-label="Borrar prenda" data-a="del">${icon('ph-trash')}</button></div>
+  el.innerHTML = `<div class="photo"><img class="zoomable" src="${it.img}" alt="Prenda sin clasificar" title="Ver la foto grande">
+      <div class="tools"><button class="icon-btn" aria-label="Rotar la foto 90 grados" title="Rotar 90°" data-a="rot"><svg class="rot-ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button><button class="icon-btn" aria-label="Borrar prenda" data-a="del">${icon('ph-trash')}</button></div>
       ${aiDisabled ? `<span class="badge caption-3">${icon('ph-warning-circle')} Elegí la categoría</span>` : `<span class="badge busy caption-3">${icon('ph-sparkle')} IA ordenando</span>`}</div>
     <div class="fields caption-4"><label style="display:grid;gap:var(--s-25);color:var(--muted)">Categoría<select data-s="cat"><option value="">Elegí…</option>${CATS.map(c=>`<option value="${c.id}">${c.label}</option>`).join('')}</select></label></div>
     <div class="use"><button class="btn button-sm danger-ghost" data-a="del2">${icon('ph-trash')} Borrar</button></div>`;
   el.querySelector('[data-a=del2]').onclick = ()=>deleteItem(it);
   el.querySelector('[data-s=cat]').onchange = e=>{ if(!e.target.value) return; it.cat=e.target.value; it.type=guessType(it.cat,it.color,it.texture); it.manual=true; dbPut(it); renderPlacard(); };
   el.querySelector('[data-a=del]').onclick = ()=>deleteItem(it);
+  el.querySelector('img.zoomable').onclick = ()=>openViewer(it);
+  el.querySelector('[data-a=rot]').onclick = ()=>rotateItem(it, -1);
   return el;
 }
 function setWashing(it, on){
-  it.washing = on ? new Date().toISOString() : null;
-  if(on) pinned.delete(it.id);
-  dbPut(it); renderPlacard();
+  if(on){ it.washing = new Date().toISOString(); pinned.delete(it.id); dbPut(it); }
+  else markClean(it);
+  renderPlacard();
   toast(on ? `${cap(phrase(it,false))} al lavadero` : `${cap(phrase(it,false))} lista para usar`, on?'ph-washing-machine':'ph-check-circle');
 }
 // Elegir una prenda para hoy (una por categoría); el resto del look se arma alrededor
@@ -1551,10 +1811,11 @@ function refreshCard(it){
   const old = document.querySelector(`.card[data-id="${CSS.escape(it.id)}"]`);
   if(old) old.replaceWith(itemCard(it, 0));
 }
-function openUpload(cat){ uploadCat=cat; $('#fileInput').value=''; $('#fileInput').click(); }
-$('#fileInput').onchange = e=>addFiles(e.target.files, uploadCat);
+let uploadType=null;
+function openUpload(cat, type){ uploadCat=cat; uploadType=type||null; $('#fileInput').value=''; $('#fileInput').click(); }
+$('#fileInput').onchange = e=>addFiles(e.target.files, uploadCat, uploadType);
 function loadImage(src){ return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=src; }); }
-async function fileToItem(file, cat){
+async function fileToItem(file, cat, typeHint){
   const url = URL.createObjectURL(file);
   const img = await loadImage(url);
   const max=600, sc=Math.min(1,max/Math.max(img.width,img.height));
@@ -1565,7 +1826,7 @@ async function fileToItem(file, cat){
   const closeup = lowContrast || (bbox[2]-bbox[0])*(bbox[3]-bbox[1]) > 0.85;   // la tela llena la foto: es un primer plano
   cat = cat || 'pendiente';   // sin categoría: la ordena la IA
   return { id: Date.now()+'-'+Math.random().toString(36).slice(2,7), cat, img:c.toDataURL('image/jpeg',.82), color, texture,
-    type:guessType(cat,color,texture), swatch:makeSwatch(c,bbox), lowContrast, photoIssues:issues, measuredColor:color, closeup, av:ANALYSIS_V, added:new Date().toISOString() };
+    bbox, type:(typeHint && TYPES[cat]?.[typeHint]) ? typeHint : guessType(cat,color,texture), typeHint:(typeHint && TYPES[cat]?.[typeHint]) ? typeHint : null, swatch:makeSwatch(c,bbox), lowContrast, photoIssues:issues, measuredColor:color, closeup, av:ANALYSIS_V, added:new Date().toISOString() };
 }
 // Sección Subir ropa: zona grande (la IA ordena) + botones por categoría
 (function uploadSection(){
@@ -1576,7 +1837,9 @@ async function fileToItem(file, cat){
   drop.ondragleave = ()=>drop.classList.remove('over');
   drop.ondrop = e=>{ e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files, null); };
   const row=document.querySelector('.upload-cats');
-  CATS.forEach(c=>{ const b=document.createElement('button'); b.className='btn button-sm'; b.innerHTML=`${icon(c.icon)} ${c.label}`; b.onclick=()=>openUpload(c.id); row.appendChild(b); });
+  const btn=(ic,label,fn)=>{ const b=document.createElement('button'); b.className='btn button-sm'; b.innerHTML=`${icon(ic)} ${label}`; b.onclick=fn; row.appendChild(b); };
+  Object.keys(TYPES.arriba).forEach(t=>btn(TYPE_ICON[t]||'ph-t-shirt', TYPE_GROUP[t], ()=>openUpload('arriba', t)));
+  CATS.filter(c=>c.id!=='arriba').forEach(c=>btn(c.icon, c.label, ()=>openUpload(c.id)));
 })();
 $('#bulkInput').onchange = e=>addFiles(e.target.files, null);
 // Reemplazar la foto de una prenda (por ejemplo, si salió con mal fondo) sin perder lo corregido
@@ -1593,7 +1856,7 @@ $('#replaceInput').onchange = async e=>{
     dbPut(it); renderPlacard(); refreshCurrent(); toast('Foto reemplazada');
   }catch(err){ toast('No se pudo leer la foto. Probá con otra imagen.','ph-warning-circle'); }
 };
-async function addFiles(files, cat){
+async function addFiles(files, cat, typeHint){
   const imgs=[...files].filter(f=>f.type.startsWith('image/'));
   if(!imgs.length){ toast('Esos archivos no son fotos. Probá con JPG o PNG.','ph-warning-circle'); return; }
   const key = cat || 'pendiente';
@@ -1601,13 +1864,14 @@ async function addFiles(files, cat){
   let ok=0, paired=0, lastFull=null;
   for(const f of imgs){
     try{
-      const it = await fileToItem(f, cat);
+      const it = await fileToItem(f, cat, typeHint);
       // Es primer plano de la prenda anterior solo si además el color se parece (si no, es otra prenda)
       const sameColor = lastFull && Math.hypot(...unhex(it.color).map((v,k)=>v-unhex(lastFull.measuredColor||lastFull.color)[k])) < 70;
       if(!cat && it.closeup && sameColor){
         (lastFull.details=lastFull.details||[]).push({img:it.img, swatch:it.swatch, color:it.color, texture:it.texture});
         applyDetails(lastFull); dbPut(lastFull); paired++;
-      } else { items.push(it); dbPut(it); ok++; queueAI(it); lastFull=it; }
+        const lf=lastFull; measureItem(lf).then(()=>{ lf.mv=MEASURE_V; dbPut(lf); refreshCard(lf); refreshCurrent(); });
+      } else { items.push(it); dbPut(it); ok++; queueAI(it); lastFull=it; measureItem(it).then(()=>{ it.mv=MEASURE_V; dbPut(it); refreshCard(it); refreshCurrent(); }); }
       processing[key]--; renderPlacard();
     }
     catch(e){ processing[key]--; renderPlacard(); console.warn(e); }
@@ -1624,7 +1888,7 @@ async function migrate(force){
       try{
         const im = await loadImage(it.img), a = analyze(im);
         it.lowContrast = a.lowContrast; it.photoIssues = a.issues;
-        it.main = {color:a.color, texture:a.texture, swatch:makeSwatch(im, a.bbox)};
+        it.main = {color:a.color, texture:a.texture, swatch:makeSwatch(im, a.bbox)}; it.bbox = a.bbox;
         if(it.details?.length) applyDetails(it);
         else {
           it.measuredColor = a.color; it.swatch = it.main.swatch;
@@ -1638,6 +1902,11 @@ async function migrate(force){
     if(TYPES[it.cat] && (!it.type || !TYPES[it.cat][it.type])) it.type = guessType(it.cat,it.color,it.texture);
     dbPut(it);
   }
+  // Rayas y cuadros: medir una vez las fotos de las prendas que no se midieron (sin tocar lo que corregiste)
+  (async()=>{ let n=0; for(const it of items.filter(i=>(i.mv||0)<MEASURE_V && i.cat!=='pendiente')){
+    if(!it.bbox){ try{ it.bbox = analyze(await loadImage(it.img)).bbox; }catch(e){} }
+    await measureItem(it); it.mv = MEASURE_V; dbPut(it); n++; }
+    if(n){ renderPlacard(); refreshCurrent(); } })();
   items.filter(i=>isGolden(i) && !i.emb).forEach(queueEmbed);   // primero tus ejemplos…
   items.forEach(queueAI);                                         // …después la IA relee el resto
   // Prendas revisadas con rayas o cuadros pero sin el detalle del dibujo: con Claude, se completa desde tu nota y la foto
@@ -1793,7 +2062,7 @@ function scoreOutfit(top, bottom, shoes, belt, oc){
   if(k==='chomba+chino'){ sc+=7; pros.push('Chomba con chino, casual prolijo'); }
   if(k==='remera+jean' && S.type==='zapatillas'){ sc+=6; pros.push('Remera, jean y zapatillas, el básico infalible'); }
   if(k==='camisa+vestir' && (S.type==='zapatos'||S.type==='mocasines')){ sc+=9; pros.push('Camisa, pantalón de vestir y zapato, formal clásico'); }
-  if(k==='sweater+chino'||k==='sweater+vestir'){ sc+=5; pros.push('Sweater con pantalón de tela, elegante y abrigado'); }
+  if(k==='sweater+chino'||k==='sweater+vestir'){ sc+=5; pros.push('Suéter con pantalón de tela, elegante y abrigado'); }
   if(B.type==='jogger' && (S.type==='zapatos'||S.type==='mocasines')){ sc-=12; cons.push('Jogger con zapato formal no combina'); }
   if(B.type==='bermuda' && (S.type==='zapatos'||S.type==='botas')){ sc-=10; cons.push(`Bermuda con ${T(shoes).n} no va`); }
   if(A.type==='buzo' && B.type==='vestir'){ sc-=10; cons.push('Buzo con pantalón de vestir choca'); }
@@ -1876,11 +2145,10 @@ function limb(pts, ws, capEnd=true){
 const mirror = pts => pts.map(([x,y])=>[200-x,y]);
 const shade = (c,amt) => { const [r,g,b]=unhex(c); return hex([r+amt,g+amt,b+amt]); };
 const altColor = c => rgbToHsl(...unhex(c)).l>0.55 ? shade(c,-75) : shade(c,85);
-function colorPattern(id, it){
+function colorPattern(id, it, pt=resolvePattern(it), tex=effTexture(it)){
   const c=it.color, a=altColor(c), HX=Object.fromEntries(CLOTH_COLORS), hx=n=>HX[n]||n;
-  const pt = it.pattern;
   // Rayas descriptas: cada raya con su color y grosor, en su dirección (con fondo, se separan con el color de fondo)
-  if(pt && pt.kind==='rayas' && it.texture==='rayas'){
+  if(pt && pt.kind==='rayas' && tex==='rayas'){
     const runs=[];
     pt.stripes.forEach(st=>{ if(pt.base) runs.push([hx(pt.base), Math.max(2.4, st.w*1.3)]); runs.push([hx(st.c), st.w]); });
     const total = runs.reduce((s,r)=>s+r[1],0); let o=0;
@@ -1889,14 +2157,14 @@ function colorPattern(id, it){
     return `<pattern id="${id}" width="${W.toFixed(2)}" height="${H.toFixed(2)}" patternUnits="userSpaceOnUse"${pt.dir==='d'?' patternTransform="rotate(40)"':''}>${rects}</pattern>`;
   }
   // Cuadros descriptos: fondo del primer color y bandas cruzadas de los otros
-  if(pt && pt.kind==='cuadros' && it.texture==='cuadros'){
+  if(pt && pt.kind==='cuadros' && tex==='cuadros'){
     const S=pt.size, cs=pt.colors.map(hx), b=hx(pt.base||pt.colors[0]);
     const c2=cs[1]||a, c3=cs[2]||c2;
     return `<pattern id="${id}" width="${S}" height="${S}" patternUnits="userSpaceOnUse"><rect width="${S}" height="${S}" fill="${b}"/>
       <rect width="${S/2}" height="${S}" fill="${c2}" opacity=".55"/><rect width="${S}" height="${S/2}" fill="${c2}" opacity=".55"/>
       <rect x="${S*.72}" width="${S*.08}" height="${S}" fill="${c3}" opacity=".8"/><rect y="${S*.72}" width="${S}" height="${S*.08}" fill="${c3}" opacity=".8"/></pattern>`;
   }
-  switch(it.texture){
+  switch(tex){
     case 'rayas': return it.type==='camisa'
       ? `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${c}"/><rect width="2" height="6" fill="${a}"/></pattern>`
       : `<pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="${c}"/><rect width="6" height="2" fill="${a}"/></pattern>`;
@@ -1904,6 +2172,136 @@ function colorPattern(id, it){
     case 'estampado': return `<pattern id="${id}" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="${c}"/><circle cx="2.5" cy="2.5" r="1.4" fill="${a}"/><circle cx="7.5" cy="7.5" r="1.4" fill="${a}"/></pattern>`;
     default: return `<pattern id="${id}" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="${c}"/></pattern>`;
   }
+}
+
+// ================= El dibujo que se ve en la foto (rayas y cuadros) =================
+// Mide el dibujo de la tela con la orientación de los bordes (tensor de estructura):
+// rayas = casi todos los bordes en una sola dirección; cuadros = bordes en dos direcciones a 90°.
+function measurePattern(src, rect){
+  const r = rect || [.2,.2,.8,.8];
+  const sw = src.naturalWidth||src.width, sh = src.naturalHeight||src.height;
+  const rw = (r[2]-r[0])*sw, rh = (r[3]-r[1])*sh, S = Math.min(1, 240/Math.max(rw,rh));
+  const W = Math.max(24, Math.round(rw*S)), H = Math.max(24, Math.round(rh*S));
+  const c = document.createElement('canvas'); c.width=W; c.height=H;
+  const g = c.getContext('2d',{willReadFrequently:true});
+  g.filter='blur(0.6px)'; g.drawImage(src, r[0]*sw, r[1]*sh, rw, rh, 0, 0, W, H);
+  const d = g.getImageData(0,0,W,H).data, N=W*H;
+  // Gradiente de color (Di Zenzo): ve rayas aunque cambien más de tono que de luz (amarillo sobre azul)
+  const bins = new Float64Array(36); let tot=0, nE=0;
+  const ch = k => [d[k*4],d[k*4+1],d[k*4+2]];
+  for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){
+    let gxx=0, gyy=0, gxy=0;
+    for(let c=0;c<3;c++){
+      const v=(xx,yy)=>d[(yy*W+xx)*4+c];
+      const gx=(v(x+1,y-1)+2*v(x+1,y)+v(x+1,y+1))-(v(x-1,y-1)+2*v(x-1,y)+v(x-1,y+1));
+      const gy=(v(x-1,y+1)+2*v(x,y+1)+v(x+1,y+1))-(v(x-1,y-1)+2*v(x,y-1)+v(x+1,y-1));
+      gxx+=gx*gx; gyy+=gy*gy; gxy+=gx*gy;
+    }
+    const m2 = (gxx+gyy)/3; if(m2<400) continue;
+    let a = .5*Math.atan2(2*gxy, gxx-gyy)*180/Math.PI; if(a<0) a+=180;
+    const w = m2;   // los bordes fuertes (las rayas) pesan más que la trama
+    bins[Math.floor(a/5)%36]+=w; tot+=w; nE++;
+  }
+  if(!tot) return {kind:'liso', strength:0};
+  const sumAround=(deg,half)=>{ let s=0; for(let b=0;b<36;b++){ let dd=Math.abs(b*5+2.5-deg); dd=Math.min(dd,180-dd); if(dd<=half) s+=bins[b]; } return s/tot; };
+  const gH = sumAround(0,15), gV = sumAround(90,15), gD1=sumAround(45,15), gD2=sumAround(135,15);
+  // gradiente horizontal (0°) = bordes verticales = rayas verticales
+  const edgeDensity = nE/((W-2)*(H-2));
+  const out = {gH:+gH.toFixed(2), gV:+gV.toFixed(2), gD:+Math.max(gD1,gD2).toFixed(2), ed:+edgeDensity.toFixed(1)};
+  let kind='liso', dir=null;   // 'liso' acá = sin rayas ni cuadros (puede ser texturado o estampado)
+  const uni = 30/180;   // lo que tendría una tela sin dirección
+  if(Math.max(gH,gV) > 2.6*uni && Math.max(gH,gV) > 2.2*Math.min(gH,gV) && Math.max(gH,gV) > 2*Math.max(gD1,gD2)){ kind='rayas'; dir = gH>gV ? 'v' : 'h'; }
+  else if(Math.min(gH,gV) > 1.6*uni && gH+gV > 2.4*Math.max(gD1,gD2) && Math.min(gH,gV) > .45*Math.max(gH,gV)) kind='cuadros';
+  else if(Math.max(gD1,gD2) > 2.6*uni && Math.max(gD1,gD2) > 2.2*Math.max(gH,gV)){ kind='rayas'; dir='d'; }
+  // Colores: 2 grupos (k-means) en el centro
+  let cA=[255,255,255], cB=[0,0,0]; const px=[];
+  for(let k=0;k<N;k+=2) px.push([d[k*4],d[k*4+1],d[k*4+2]]);
+  for(let it=0;it<8;it++){ const sA=[0,0,0,0], sB=[0,0,0,0];
+    for(const p of px){ const da=(p[0]-cA[0])**2+(p[1]-cA[1])**2+(p[2]-cA[2])**2, db=(p[0]-cB[0])**2+(p[1]-cB[1])**2+(p[2]-cB[2])**2, t=da<db?sA:sB; t[0]+=p[0];t[1]+=p[1];t[2]+=p[2];t[3]++; }
+    if(sA[3]) cA=[sA[0]/sA[3],sA[1]/sA[3],sA[2]/sA[3]]; if(sB[3]) cB=[sB[0]/sB[3],sB[1]/sB[3],sB[2]/sB[3]]; out.fa=sA[3]/(sA[3]+sB[3]); }
+  // Fotos con poca luz: aclarar un poco para que el blanco no salga beige
+  const k = Math.min(1.25, 235/Math.max(1, ...cA));
+  // Los tonos casi grises con dominante cálida de la luz se toman como neutros (blanco, gris, negro)
+  const neutral = c => { const {s} = rgbToHsl(...c); if(s>=.28) return c; const l=.299*c[0]+.587*c[1]+.114*c[2]; return [l,l,l]; };
+  const A = neutral(cA.map(v=>Math.min(255, v*k))), B = neutral(cB.map(v=>Math.min(255, v*k)));
+  // El color que ocupa más es el fondo; el otro, la raya
+  const [base, other, fb] = out.fa>=.5 ? [A,B,out.fa] : [B,A,1-out.fa];
+  const strength = kind==='rayas' ? Math.max(gH,gV,gD1,gD2) : kind==='cuadros' ? gH+gV : 0;
+  return {kind, dir, strength:+strength.toFixed(2), base:hex(base), other:hex(other), baseShare:+fb.toFixed(2)};
+}
+
+// Mide la foto principal (zona central de la prenda) y las de detalle; las de detalle mandan si ven un dibujo claro
+async function measureItem(it){
+  const one = async (src, rect)=>{ try{ const im = await loadImage(src); return measurePattern(im, rect); }catch(e){ return null; } };
+  const box = it.bbox || null;
+  const rect = box ? [box[0]+(box[2]-box[0])*.2, box[1]+(box[3]-box[1])*.2, box[2]-(box[2]-box[0])*.2, box[3]-(box[3]-box[1])*.2] : [.25,.25,.75,.75];
+  const main = await one(it.img, rect);
+  const det = [];
+  for(const d of it.details||[]){ d.measured = await one(d.img, [.1,.1,.9,.9]); det.push(d.measured); }
+  const best = det.filter(m=>m && m.kind!=='liso').sort((a,b)=>b.strength-a.strength)[0];
+  // Si la foto principal también ve rayas, su dirección manda (la de detalle puede estar sacada de costado)
+  const m = best ? {...best, dir: (main?.kind==='rayas' && best.kind==='rayas') ? main.dir : best.dir, from:'detalle'} : (main && main.kind!=='liso' ? {...main, from:'foto'} : (main||null));
+  it.measured = m;
+  return m;
+}
+// Nombre de un color medido en la foto: un gris claro de foto con poca luz casi siempre es blanco
+const mName = h => { const {s,l} = rgbToHsl(...unhex(h)); return (s<.12 && l>.6) ? 'blanco' : nameColor(unhex(h)); };
+// Lo que dijiste vos sobre la dirección ("horizontales", "verticales", "diagonales")
+const saidDir = it => { const t = norm(it.note||''); return /\bhorizontal\w*/.test(t) ? 'h' : /\bdiagonal\w*/.test(t) ? 'd' : /\b(vertical\w*|baston\w*)/.test(t) ? 'v' : null; };
+// Textura que usa el maniquí: la tuya si la marcaste; si no, rayas o cuadros si la foto los muestra claro (solo arriba)
+function effTexture(it){
+  if(it.manualTex || it.cat==='calzado' || it.cat==='cinto') return it.texture;
+  const m = it.measured;
+  if(it.cat==='arriba' && m && (m.kind==='rayas'||m.kind==='cuadros') && m.strength>=.45) return m.kind;
+  return it.texture;
+}
+// El dibujo completo para el maniquí, en este orden: lo que editaste > lo que escribiste > lo que se ve en la foto > un dibujo genérico
+function resolvePattern(it){
+  const tex = effTexture(it); if(tex!=='rayas' && tex!=='cuadros') return null;
+  const m = it.measured && it.measured.kind===tex ? it.measured : null;
+  let pt = it.pattern && it.pattern.kind===tex && !it.pattern.auto ? it.pattern : null;
+  if(!pt && it.note){ const fromNote = parsePattern(it.note, it); if(fromNote && fromNote.kind===tex) pt = {...fromNote, fromNote:true}; }
+  if(pt){
+    // Si no dijiste la dirección, la saca de la foto
+    if(tex==='rayas' && pt.fromNote && !saidDir(it) && m?.dir) pt = {...pt, dir:m.dir};
+    // Rayas sin color de fondo: el fondo sale de la foto (o del color de la prenda), así no queda toda del color de la raya
+    if(pt.kind==='rayas' && !pt.base && pt.stripes.length===1){
+      const st = pt.stripes[0].c, cand = [m && mName(m.base), m && mName(m.other), it.colorName, cname(it)].find(c=>c && c!==st);
+      pt = {...pt, base: cand || (rgbToHsl(...unhex(Object.fromEntries(CLOTH_COLORS)[st]||'#888888')).l>.6 ? 'azul marino' : 'blanco')};
+    }
+    return pt;
+  }
+  if(m){
+    const bn = mName(m.base), on = mName(m.other);
+    const base = it.colorName && it.colorName!==on ? it.colorName : bn;
+    if(tex==='cuadros') return {kind:'cuadros', colors:[base, on===base ? (rgbToHsl(...unhex(m.base)).l>.5?'azul marino':'blanco') : on], size:10, base:null, measured:true};
+    const share = 1 - m.baseShare, w = share<.25 ? STRIPE_W.fina : share<.4 ? STRIPE_W.media : STRIPE_W.gruesa;
+    return {kind:'rayas', dir:m.dir||'v', base, stripes:[{c: on===base ? (rgbToHsl(...unhex(m.base)).l>.6?'azul marino':'blanco') : on, w}], measured:true};
+  }
+  const dp = defaultPattern({...it, texture:tex});
+  if(tex==='rayas' && saidDir(it)) dp.dir = saidDir(it);
+  return {...dp, generic:true};
+}
+// Doble chequeo: ¿lo que se ve en la foto coincide con lo que dijiste?
+function patternCheck(it){
+  if(it.patternOk || it.cat!=='arriba') return null;
+  const m = it.measured; if(!m) return null;
+  const tex = effTexture(it), pt = resolvePattern(it);
+  if(m.kind==='rayas' && m.strength>=.5 && tex==='rayas' && pt && !pt.measured && pt.dir && m.dir && pt.dir!==m.dir && (it.pattern?.dir || saidDir(it)))
+    return `La foto muestra rayas ${DIR_NAME[m.dir]} y la prenda dice ${DIR_NAME[pt.dir]}. Si la foto está acostada, rotala; si no, corregí la dirección.`;
+  if(m.kind==='rayas' && m.strength>=.5 && it.manualTex && (it.texture==='liso' || it.texture==='estampado'))
+    return `La foto parece tener rayas ${DIR_NAME[m.dir]}, pero la marcaste como ${it.texture}.`;
+  if(m.kind==='cuadros' && m.strength>=.6 && it.manualTex && it.texture==='rayas')
+    return 'La foto parece a cuadros, pero la marcaste a rayas.';
+  return null;
+}
+// Muestra chica del dibujo, igual a la tela del maniquí
+let swUid = 0;
+function fabricChip(it, w=40, h=24){
+  const id = 'fc'+(swUid++), tex = effTexture(it), pt = resolvePattern(it);
+  if(it.swatch && (tex==='estampado' || (!PATTERNED.has(tex) && !colorCorrected(it))))
+    return `<svg class="fchip" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><image href="${it.swatch}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/></svg>`;
+  return `<svg class="fchip" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs>${colorPattern(id, it, pt, tex)}</defs><rect width="${w}" height="${h}" fill="url(#${id})"/></svg>`;
 }
 // ¿Corregiste el color? Entonces el color de la foto ya no vale para el maniquí
 const colorCorrected = it => !!it.colorManual || !!(it.pattern && PATTERNED.has(it.texture)) || (!!it.measuredColor && !!(it.colorName||it.aiColorName) && nameColor(unhex(it.measuredColor))!==(it.colorName||it.aiColorName));
@@ -1913,11 +2311,21 @@ const colorCorrected = it => !!it.colorManual || !!(it.pattern && PATTERNED.has(
 //  · sin foto: un patrón con el color
 function fabric(id, it, box){
   const img = (extra='') => `<image href="${it.swatch}" width="${box[2]}" height="${box[3]}" preserveAspectRatio="xMidYMid slice" ${extra}/>`;
+  const tex = effTexture(it);
+  // Rayas y cuadros: siempre el dibujo (dirección, colores y grosor), con la foto apenas encima para dar textura
+  if(tex==='rayas' || tex==='cuadros'){
+    if(!it.swatch) return colorPattern(id, it);
+    return colorPattern(id+'-base', it) + `<pattern id="${id}" patternUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}">
+      <rect width="${box[2]}" height="${box[3]}" fill="url(#${id}-base)"/>${img(`filter="url(#${id.replace(/-(top|bot)$/,'')}-gray)" opacity=".12" style="mix-blend-mode:soft-light"`)}</pattern>`;
+  }
+  // Estampado: la tela real de la foto (no puntitos inventados)
+  if(tex==='estampado' && it.swatch)
+    return `<pattern id="${id}" patternUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}">${img()}</pattern>`;
   if(it.swatch && !colorCorrected(it))
     return `<pattern id="${id}" patternUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}">${img()}</pattern>`;
   if(it.swatch)
     return colorPattern(id+'-base', it) + `<pattern id="${id}" patternUnits="userSpaceOnUse" x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[3]}">
-      <rect width="${box[2]}" height="${box[3]}" fill="url(#${id}-base)"/>${img(`filter="url(#${id.replace(/-(top|bot)$/,'')}-gray)" opacity="${it.pattern?.18:.4}" style="mix-blend-mode:soft-light"`)}</pattern>`;
+      <rect width="${box[2]}" height="${box[3]}" fill="url(#${id}-base)"/>${img(`filter="url(#${id.replace(/-(top|bot)$/,'')}-gray)" opacity=".4" style="mix-blend-mode:soft-light"`)}</pattern>`;
   return colorPattern(id, it);
 }
 function mannequin(parts, belt){
@@ -2089,11 +2497,13 @@ function buildOutfits(random){
   const useBelt=$('#useBelt').checked;
   // Solo ropa disponible (no lo que está en el lavadero); si elegiste una prenda de esa categoría, solo esa
   const avail = cat => items.filter(i=>i.cat===cat && !i.washing);
-  const pick = cat => { const p=avail(cat).filter(i=>pinned.has(i.id)); return p.length?p:avail(cat); };
+  // La ropa Usada no se sugiere sola; solo entra si la elegís vos para hoy
+  // Solo ropa limpia, también para lo que fijaste para hoy
+  const pick = cat => { const clean=avail(cat).filter(i=>!isDirty(i)), p=clean.filter(i=>pinned.has(i.id)); return p.length?p:clean; };
   const A=pick('arriba'), B=pick('abajo'), S=pick('calzado'), C=useBelt?pick('cinto'):[];
   const missing=[['arriba',A],['abajo',B],['calzado',S]].filter(([,l])=>!l.length).map(([c])=>{
     const label=CATS.find(x=>x.id===c).label.toLowerCase();
-    return items.some(i=>i.cat===c) ? `${label} (está todo en el lavadero)` : label;
+    return items.some(i=>i.cat===c) ? `${label} (está todo usado o en el lavadero)` : label;
   });
   if(missing.length) return {error:missing};
   const out=[];
@@ -2122,12 +2532,38 @@ function seeded(str){ let h=2166136261; for(let i=0;i<str.length;i++){ h^=str.ch
 // ================= Historial: lo que te pusiste =================
 const HIST_KEY='freestyle-historial';
 function loadHist(){ try{ return JSON.parse(localStorage.getItem(HIST_KEY)||'[]'); }catch(e){ return []; } }
-function saveHist(h){ try{ localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0,60))); }catch(e){} }
+function saveHist(h, fromCloud){ try{ localStorage.setItem(HIST_KEY, JSON.stringify(h.slice(0,60))); }catch(e){} if(!fromCloud) Cloud.stateChanged(); }
 let wornLog = loadHist();
+// ================= Ropa usada: cuántas puestas aguanta antes de lavar =================
+const WEAR_KEY='freestyle-usos', WEAR_DEF={arriba:1, 't:camisa':1, 't:remera':1, 't:chomba':1, 't:buzo':3, 't:sweater':3, abajo:2, calzado:0, cinto:0};   // 0 = nunca pasa a Usada sola
+let wearLimit = {...WEAR_DEF};
+try{ Object.assign(wearLimit, JSON.parse(localStorage.getItem(WEAR_KEY)||'{}')); }catch(e){}
+// Usos desde la última vez que la marcaste limpia (solo cuentan los días que anotaste con Me lo pongo)
+function wearsSince(it){ const from=it.cleanAt||''; return wornLog.filter(e=>e.at && e.at>from && e.ids.includes(it.id)).length; }
+// Lo de arriba tiene límite por tipo (una remera se lava antes que un buzo); el resto, por categoría
+const limitFor = it => it.cat==='arriba' && ('t:'+it.type) in wearLimit ? wearLimit['t:'+it.type] : wearLimit[it.cat];
+const isDirty = it => !it.washing && TYPES[it.cat] && limitFor(it)>0 && wearsSince(it)>=limitFor(it);
+function markClean(it){ it.washing=null; it.cleanAt=new Date().toISOString(); pinned.delete(it.id); dbPut(it); }
+document.querySelectorAll('[data-wl]').forEach(sel=>{
+  sel.value=String(wearLimit[sel.dataset.wl]);
+  sel.onchange=()=>{ wearLimit[sel.dataset.wl]=+sel.value; try{ localStorage.setItem(WEAR_KEY, JSON.stringify(wearLimit)); }catch(e){} Cloud.stateChanged(); renderPlacard(); toast('Guardado'); };
+});
 const daysSince = d => Math.round((new Date(today()) - new Date(d)) / 86400000);
 function lastWorn(id){ const h=wornLog.find(e=>e.ids.includes(id)); return h ? daysSince(h.date) : null; }
-// Solo baja puntos lo que VOS anotaste con "Me lo pongo hoy", y recién desde el día siguiente.
+// Solo baja puntos lo que VOS anotaste con "Me lo pongo", y recién desde el día siguiente.
 // No se adivina nada: sin anotaciones, no hay descuento.
+// ¿Dos prendas se parecen? Misma categoría, tipo parecido y color parecido (una camisa azul y una camisa azul a rayas, sí)
+const TYPE_KIN = {camisa:'camisa', remera:'remera', chomba:'remera', buzo:'abrigo', sweater:'abrigo', jean:'jean', chino:'pantalon', vestir:'pantalon', jogger:'jogger', bermuda:'bermuda'};
+function similarItems(a, b){
+  if(a.id===b.id || a.cat!==b.cat || (a.cat!=='arriba' && a.cat!=='abajo')) return 0;
+  if((TYPE_KIN[a.type]||a.type) !== (TYPE_KIN[b.type]||b.type)) return 0;
+  const A = rgbToHsl(...unhex(a.color)), B = rgbToHsl(...unhex(b.color));
+  // Devuelve 0 (distintas), .6 (misma familia de color, otro tono) o 1 (casi iguales)
+  if(A.s<.15 || B.s<.15) return (A.s<.15 && B.s<.15 && Math.abs(A.l-B.l)<.15) ? 1 : 0;   // grises, blancos y negros: solo por lo claro u oscuro
+  if(hueDiff(A.h, B.h) >= 30) return 0;
+  const dl = Math.abs(A.l-B.l);
+  return dl < .15 ? 1 : dl < .32 ? .6 : 0;
+}
 function applyHistory(o){
   const same = wornLog.find(e=>daysSince(e.date)>=1 && o.parts.every(p=>e.ids.includes(p.id)));
   if(same && daysSince(same.date)<=7){ o.score-=10; o.cons.push(`Ya te pusiste este mismo look ${when(daysSince(same.date))} (lo anotaste vos)`); }
@@ -2137,26 +2573,44 @@ function applyHistory(o){
     const pen = (p.cat==='calzado'||p.cat==='cinto') ? (d<=1?3:0) : [0,8,5,2][d] || 0;
     if(pen){ o.score-=pen; o.cons.push(`Te pusiste ${ART[T(p).g]} ${T(p).n} ${when(d)} (lo anotaste vos)`); }
   }
+  // Variedad: si hace poco te pusiste algo muy parecido, esta prenda baja (no desaparece: si no hay otra, igual sale)
+  for(const p of o.parts){
+    if(p.cat!=='arriba' && p.cat!=='abajo') continue;
+    let worst=null;
+    for(const e of wornLog){ const d=daysSince(e.date); if(d>3) continue;
+      for(const id of e.ids){ const w=items.find(i=>i.id===id), k=w ? similarItems(p,w) : 0; if(k && (!worst || [12,9,5,2][d]*k > [12,9,5,2][worst.d]*worst.k)) worst={w,d,k}; } }
+    if(worst){ const pen=Math.round([12,9,5,2][worst.d]*worst.k); o.score-=pen; o.cons.push(`Se parece a ${ART[T(worst.w).g]} ${phrase(worst.w,false)} que usaste ${worst.d===0?'hoy':when(worst.d)}: te propongo variar`); }
+  }
   o.score=Math.max(0,o.score);
 }
-// Botón "Me lo pongo hoy": solo cuenta si lo tocás vos, y se puede deshacer
+// Botón "Me lo pongo": solo cuenta si lo tocás vos, y se puede deshacer
 function renderWear(o){
   const row=$('#wearRow'); if(!row) return;
-  const todayEntry = wornLog.find(e=>e.date===today());
-  const isThis = todayEntry && o.parts.every(p=>todayEntry.ids.includes(p.id));
-  row.innerHTML = isThis
-    ? `<span class="body-5">${icon('ph-check-circle')} Anotado: hoy te pusiste este look</span><button class="btn button-sm" id="unwear">${icon('ph-arrow-counter-clockwise')} Deshacer</button>`
-    : `<button class="btn primary button-sm" id="wear">${icon('ph-calendar-check')} Me lo pongo hoy</button><span class="caption-5 muted">${todayEntry?'Reemplaza el look que anotaste hoy. ':''}Solo si lo anotás, desde mañana estas prendas bajan un poco para que haya variedad.</span>`;
-  const w=$('#wear'); if(w) w.onclick=()=>{ wearLook(o); renderWear(o); };
-  const u=$('#unwear'); if(u) u.onclick=()=>{ unwearToday(); renderWear(o); };
+  const todays = wornLog.filter(e=>e.date===today());
+  const last = todays[0];
+  row.innerHTML = `<button class="btn primary button-sm" id="wear">${icon('ph-calendar-check')} Me lo pongo</button>`
+    + (last ? `<span class="caption-5 muted">${icon('ph-check-circle')} Hoy anotaste ${plural(todays.length,'look','looks')}. Lo que usaste ya no aparece en las opciones.</span><button class="btn button-sm" id="unwear">${icon('ph-arrow-counter-clockwise')} Deshacer el último</button>`
+            : `<span class="caption-5 muted">Podés anotar varios looks en el día. Al anotarlo, lo que llegó a su límite de usos (por ejemplo, la camisa) sale de las opciones hasta que la marques limpia.</span>`);
+  const w=$('#wear'); if(w) w.onclick=()=>wearLook(o);
+  const u=$('#unwear'); if(u) u.onclick=()=>unwearLast();
 }
-function unwearToday(){ wornLog = wornLog.filter(e=>e.date!==today()); saveHist(wornLog); toast('Listo, ya no está anotado','ph-arrow-counter-clockwise'); }
+// Después de anotar o deshacer, las opciones se recalculan en el momento
+function refreshAfterWear(){ renderPlacard(); renderSlots(); renderLooks(false); }
+function unwearLast(){
+  const last = wornLog.find(e=>e.date===today()); if(!last) return;
+  wornLog = wornLog.filter(e=>e!==last); saveHist(wornLog); refreshAfterWear();
+  toast('Listo, saqué el último look anotado','ph-arrow-counter-clockwise');
+}
 const when = d => d===0?'hoy':d===1?'ayer':`hace ${d} días`;
 const ART = {m:'el', f:'la', mp:'los', fp:'las'};
 function wearLook(o){
-  wornLog = wornLog.filter(e=>e.date!==today());
-  wornLog.unshift({date:today(), ids:o.parts.map(p=>p.id), title:describe(o).title, score:o.score});
-  saveHist(wornLog); toast('Anotado. Desde mañana esas prendas bajan un poco para que haya variedad.','ph-calendar-check');
+  const ids=o.parts.map(p=>p.id);
+  wornLog.unshift({date:today(), at:new Date().toISOString(), ids, title:describe(o).title, score:o.score});
+  saveHist(wornLog);
+  const sucias=o.parts.filter(isDirty);
+  sucias.forEach(p=>pinned.delete(p.id));   // lo que ya usaste no queda fijo para el próximo look
+  toast(sucias.length ? `Anotado. ${cap(sucias.map(p=>phrase(p,false)).join(' y '))} ya no ${sucias.length>1?'aparecen':'aparece'} hasta que ${sucias.length>1?'las marques limpias':'la marques limpia'}.` : 'Anotado.','ph-calendar-check');
+  refreshAfterWear();
 }
 function verdict(s){ return s>=85?'Impecable':s>=72?'Muy bueno':s>=58?'Funciona':s>=45?'Arriesgado':'Mejor no'; }
 
@@ -2176,13 +2630,13 @@ function renderLooks(random){
   renderProof(); renderLookCard(); renderDetail(); renderAlts();
 }
 function renderProof(){
-  const avail = items.filter(i=>!i.washing).length, wash = items.length-avail;
+  const avail = items.filter(i=>!i.washing && !isDirty(i)).length, wash = items.filter(i=>i.washing).length, used = items.filter(isDirty).length;
   // Si hay prendas elegidas con "Usar hoy", lo aviso: todos los looks las van a incluir
   const fixed = items.filter(i=>pinned.has(i.id) && !i.washing);
   $('#proof').innerHTML = fixed.length
     ? `${icon('ph-push-pin')} Todos los looks incluyen ${fixed.map(i=>`${T(i).g.endsWith('p')?'tus':'tu'} ${phrase(i,false)}`).join(' y ')} porque ${fixed.length>1?'las elegiste':'la elegiste'} para hoy. Tocá la cruz en su casillero para soltar${fixed.length>1?'las':'la'}.`
     : items.length
-    ? `${icon('ph-check-circle')} ${plural(avail,'prenda disponible','prendas disponibles')} hoy${wash?`, ${wash} en el lavadero`:''}. Tus fotos no salen de este navegador.`
+    ? `${icon('ph-check-circle')} ${plural(avail,'prenda disponible','prendas disponibles')} hoy${used?`, ${used} usada${used>1?'s':''}`:''}${wash?`, ${wash} en el lavadero`:''}. Tus fotos no salen de este navegador.`
     : `${icon('ph-lock-simple')} Tus fotos no salen de este navegador.`;
 }
 function renderLookCard(){
@@ -2232,11 +2686,12 @@ function renderDetail(){
 }
 // Ficha de la prenda: tipo · color · textura · cómo se identificó
 function nomenclature(p){
-  const tex = (p.cat==='calzado'||p.cat==='cinto') ? '' : `<span>${icon(PATTERNED.has(p.texture)?'ph-grid-four':'ph-square')} ${p.pattern && p.pattern.kind===p.texture ? cap(patternLabel(p.pattern)) : p.texture==='rayas'?'A rayas':p.texture==='cuadros'?'A cuadros':cap(p.texture||'liso')}</span>`;
+  const et = effTexture(p), rp = resolvePattern(p), chk = patternCheck(p);
+  const tex = (p.cat==='calzado'||p.cat==='cinto') ? '' : `<span title="Así se dibuja en el maniquí">${fabricChip(p,22,14)} ${rp ? cap(patternLabel(rp)) : et!==p.texture ? cap(et) : p.texture==='rayas'?'A rayas':p.texture==='cuadros'?'A cuadros':cap(p.texture||'liso')}</span>`;
   const src = (p.confirmed||p.manual) ? `<span title="Lo revisaste o corregiste vos: la IA no lo cambia">${icon('ph-user-check')} Revisada por vos</span>`
     : p.ai?.via ? `<span title="Se parece a una prenda que ya revisaste, así que usé tus datos">${icon('ph-graduation-cap')} Por tus ejemplos</span>`
     : p.ai ? `<span title="Lo detectó ${p.ai.by==='claude'?'Claude':'la IA'} sola; si está mal, tocá Corregir">${icon('ph-sparkle')} ${p.ai.by==='claude'?'Claude':'IA'}, ${p.ai.conf}% segura</span>` : '';
-  return `<span class="body-5">${cap(T(p).n)}</span><div class="nom caption-4"><span><i class="sw" style="background:${p.color}"></i>${cap(cname(p))}</span>${tex}${src}</div>${p.note?`<span class="caption-5 muted">“${p.note}”</span>`:''}`;
+  return `<span class="body-5">${cap(T(p).n)}</span><div class="nom caption-4"><span><i class="sw" style="background:${p.color}"></i>${cap(cname(p))}</span>${tex}${src}</div>${chk?`<span class="pcheck caption-4">${icon('ph-warning-circle')} ${chk} <button class="linkbtn" data-pok="${p.id}">Está bien así</button></span>`:''}${p.note?`<span class="caption-5 muted">“${p.note}”</span>`:''}`;
 }
 function renderAlts(){
   if(looks.length<2){ $('#altsWrap').innerHTML=''; return; }
@@ -2254,6 +2709,8 @@ function renderAlts(){
 const SLOT_NAME = {arriba:'Arriba', abajo:'Pantalón', calzado:'Calzado', cinto:'Cinto'};
 function renderSlots(){
   const root=$('#slots'); root.innerHTML='';
+  // Si algo fijado pasó al lavadero o a Usada, se suelta solo
+  for(const i of items) if(pinned.has(i.id) && (i.washing || isDirty(i))) pinned.delete(i.id);
   for(const cat of CATS){
     const it = items.find(i=>i.cat===cat.id && pinned.has(i.id) && !i.washing);
     const b=document.createElement('div'); b.className='slot'+(it?' set':''); b.tabIndex=0; b.setAttribute('role','button');
@@ -2272,11 +2729,16 @@ function renderSlots(){
 function openPicker(cat){
   const dlg=$('#pickDlg'), grid=$('#pickGrid');
   $('#pickTitle').textContent = `¿Qué ${cat==='calzado'?'calzado':cat==='cinto'?'cinto':cat==='abajo'?'pantalón':'prenda de arriba'} querés usar hoy?`;
-  const list = items.filter(i=>i.cat===cat).sort((a,b)=>!!a.washing-!!b.washing);
+  // Solo ropa limpia: lo que está en el lavadero o usado para lavar no se ofrece
+  const all = items.filter(i=>i.cat===cat), list = all.filter(i=>!i.washing && !isDirty(i)), hidden = all.length - list.length;
   const current = list.find(i=>pinned.has(i.id));
   grid.innerHTML = `<button class="pick ${current?'':'on'}" data-id=""><span class="any">${icon('ph-sparkle')}</span><span><b class="body-5">Que elija Outfit IA</b><span class="caption-5 muted">Prueba todas las opciones</span></span></button>` +
-    list.map(i=>`<button class="pick ${current===i?'on':''}" data-id="${i.id}" ${i.washing?'disabled':''}><img src="${i.img}" alt=""><span><b class="body-5">${cap(phrase(i,true))}</b><span class="caption-5 muted">${i.washing?'En el lavadero':'Disponible'}</span></span></button>`).join('') +
-    (list.length ? '' : `<p class="body-6 muted" style="grid-column:1/-1">Todavía no subiste nada en esta categoría. <a href="#placard">Ir a mi placard</a></p>`);
+    (()=>{ const card=i=>`<button class="pick ${current===i?'on':''}" data-id="${i.id}"><img src="${i.img}" alt=""><span><b class="body-5">${cap(phrase(i,true))}</b><span class="caption-5 muted">Limpia</span></span></button>`;
+      const ts = Object.keys(TYPES[cat]||{}).filter(t=>list.some(i=>i.type===t));
+      if(ts.length<2) return list.map(card).join('');
+      return ts.map(t=>`<h3 class="subgroup title-2">${TYPE_GROUP[t]||cap(TYPES[cat][t].n)}</h3>`+list.filter(i=>i.type===t).map(card).join('')).join('') + list.filter(i=>!ts.includes(i.type)).map(card).join(''); })() +
+    (hidden ? `<p class="body-6 muted" style="grid-column:1/-1">${icon('ph-washing-machine')} ${hidden===1?'1 prenda no aparece porque está':hidden+' prendas no aparecen porque están'} en el lavadero o para lavar. Cuando estén limpias, tocá Ya está limpia en <a href="#placard">Mi placard</a>.</p>` : '') +
+    (all.length ? '' : `<p class="body-6 muted" style="grid-column:1/-1">Todavía no subiste nada en esta categoría. <a href="#placard">Ir a mi placard</a></p>`);
   grid.querySelectorAll('.pick').forEach(p=>p.onclick=()=>{
     for(const o of items) if(o.cat===cat) pinned.delete(o.id);
     if(p.dataset.id) pinned.add(p.dataset.id);
@@ -2288,6 +2750,93 @@ function openPicker(cat){
 $('#pickClose').onclick = ()=>$('#pickDlg').close();
 $('#pickDlg').addEventListener('click', e=>{ if(e.target.id==='pickDlg') e.target.close(); });
 
+
+// ================= Rotar la foto 90° y verla grande =================
+// Gira la imagen en un canvas (sentido horario). La muestra de tela también gira, así las rayas quedan bien en el maniquí.
+async function rotateDataURL(src){
+  const im = await loadImage(src), c = document.createElement('canvas');
+  c.width = im.height; c.height = im.width;
+  const g = c.getContext('2d'); g.translate(c.width, 0); g.rotate(Math.PI/2); g.drawImage(im, 0, 0);
+  return c.toDataURL('image/jpeg', .88);
+}
+let rotating = false;
+async function rotateItem(it, which){
+  if(rotating) return; rotating = true;
+  try{
+    if(which < 0){
+      it.img = await rotateDataURL(it.img);
+      if(it.swatch) it.swatch = await rotateDataURL(it.swatch);
+      it.emb = null; if(it.confirmed) queueEmbed(it);
+      if(!isGolden(it) && it.cat!=='pendiente'){ it.ai = null; queueAI(it); }
+    } else if(it.details?.[which]){
+      const d = it.details[which];
+      d.img = await rotateDataURL(d.img); if(d.swatch) d.swatch = await rotateDataURL(d.swatch);
+    }
+    it.rot = ((it.rot||0) + (which<0?90:0)) % 360;
+    it.patternOk = false; await measureItem(it); it.mv = MEASURE_V;
+    dbPut(it); refreshCard(it); refreshCurrent();
+    if($('#viewDlg').open && viewing.it===it) showView(which, true);
+  }catch(e){ toast('No se pudo rotar la foto','ph-warning-circle'); }
+  finally{ rotating = false; }
+}
+const viewing = {it:null, which:-1, zoom:0};   // zoom 0 = ajustada a la pantalla; 1..3 = 2x, 3x, 5x
+const ZOOMS = [0, 2, 3, 5];
+function openViewer(it, which=-1){
+  viewing.it = it;
+  $('#viewTitle').textContent = it.cat==='pendiente' ? 'Foto sin clasificar' : cap(phrase(it,false));
+  const all = [{img:it.img, k:-1}, ...(it.details||[]).map((d,k)=>({img:d.img, k}))];
+  $('#viewThumbs').innerHTML = all.length>1 ? all.map(a=>`<button data-k="${a.k}" aria-label="${a.k<0?'Foto principal':'Foto de detalle '+(a.k+1)}"><img src="${a.img}" alt=""></button>`).join('') : '';
+  $('#viewThumbs').querySelectorAll('button').forEach(b=>b.onclick=()=>showView(+b.dataset.k));
+  $('#viewDlg').showModal(); showView(which);
+}
+function showView(which, keepZoom){
+  viewing.which = which; if(!keepZoom) viewing.zoom = 0;
+  const src = which<0 ? viewing.it.img : viewing.it.details[which].img;
+  const img = $('#viewImg');
+  img.onload = ()=>applyZoom();
+  img.src = src;
+  img.alt = which<0 ? 'Foto principal' : 'Foto de detalle';
+  $('#viewThumbs').querySelectorAll('button').forEach(b=>b.classList.toggle('on', +b.dataset.k===which));
+}
+function applyZoom(cx=.5, cy=.5){
+  const st = $('#viewStage'), img = $('#viewImg'); if(!img.naturalWidth) return;
+  const fit = Math.min(st.clientWidth/img.naturalWidth, st.clientHeight/img.naturalHeight);
+  const z = ZOOMS[viewing.zoom], scale = z ? Math.max(fit*z, 1) : fit;
+  img.style.width = Math.round(img.naturalWidth*scale)+'px';
+  img.style.height = Math.round(img.naturalHeight*scale)+'px';
+  img.style.marginTop = img.offsetHeight < st.clientHeight ? Math.round((st.clientHeight-img.offsetHeight)/2)+'px' : '0';
+  st.classList.toggle('zoomed', viewing.zoom>0);
+  st.scrollLeft = Math.max(0, img.offsetWidth*cx - st.clientWidth/2);
+  st.scrollTop = Math.max(0, img.offsetHeight*cy - st.clientHeight/2);
+  $('#viewLvl').textContent = z ? z+'x' : 'Ajustada';
+  $('#viewOut').disabled = viewing.zoom===0; $('#viewIn').disabled = viewing.zoom===ZOOMS.length-1;
+}
+function zoomBy(d, cx, cy){
+  const st=$('#viewStage'), img=$('#viewImg');
+  if(cx===undefined){ cx=(st.scrollLeft+st.clientWidth/2)/img.offsetWidth; cy=(st.scrollTop+st.clientHeight/2)/img.offsetHeight; }
+  viewing.zoom = Math.max(0, Math.min(ZOOMS.length-1, viewing.zoom+d)); applyZoom(cx, cy);
+}
+(function viewerControls(){
+  const st=$('#viewStage'), img=$('#viewImg');
+  let drag=null, moved=false;
+  st.addEventListener('pointerdown', e=>{ if(e.pointerType==='touch') return; drag={x:e.clientX,y:e.clientY,l:st.scrollLeft,t:st.scrollTop}; moved=false; });
+  st.addEventListener('pointermove', e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>4){ moved=true; st.classList.add('dragging'); } st.scrollLeft=drag.l-dx; st.scrollTop=drag.t-dy; });
+  const end=()=>{ drag=null; st.classList.remove('dragging'); };
+  st.addEventListener('pointerup', end); st.addEventListener('pointerleave', end);
+  // Tocar la foto: acerca en ese punto; con el máximo, vuelve a ajustada
+  st.addEventListener('click', e=>{
+    if(moved){ moved=false; return; }
+    const r=img.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) return;
+    const cx=(e.clientX-r.left)/r.width, cy=(e.clientY-r.top)/r.height;
+    if(viewing.zoom===ZOOMS.length-1){ viewing.zoom=0; applyZoom(); } else zoomBy(1, cx, cy);
+  });
+  st.addEventListener('wheel', e=>{ if(!e.ctrlKey) return; e.preventDefault(); const r=img.getBoundingClientRect(); zoomBy(e.deltaY<0?1:-1, (e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height); }, {passive:false});
+  $('#viewIn').onclick=()=>zoomBy(1); $('#viewOut').onclick=()=>zoomBy(-1);
+  $('#viewRot').onclick=()=>rotateItem(viewing.it, viewing.which);
+  $('#viewClose').onclick=()=>$('#viewDlg').close();
+  $('#viewDlg').addEventListener('keydown', e=>{ if(e.key==='+'||e.key==='=') zoomBy(1); else if(e.key==='-') zoomBy(-1); else if(e.key==='r'||e.key==='R') rotateItem(viewing.it, viewing.which); });
+  addEventListener('resize', ()=>{ if($('#viewDlg').open) applyZoom(); });
+})();
 // ================= Revelado al hacer scroll (IntersectionObserver, una sola vez) =================
 const revealer = 'IntersectionObserver' in window ? new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); revealer.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px'}) : null;
 function observeReveals(){ document.querySelectorAll('.view.on .reveal:not(.in)').forEach(el=> revealer ? revealer.observe(el) : el.classList.add('in')); }
@@ -2300,6 +2849,7 @@ function observeReveals(){ document.querySelectorAll('.view.on .reveal:not(.in)'
 })();
 
 // ================= Borrar, fotos de detalle y prendas repetidas =================
+const MEASURE_V = 1;   // versión de la medición de rayas y cuadros
 const ANALYSIS_V = 8;   // versión del análisis: al subirla, todas las prendas se vuelven a analizar una vez
 function deleteItem(it, silent){
   items = items.filter(o=>o!==it); pinned.delete(it.id); dbDel(it.id);
@@ -2404,7 +2954,7 @@ function bindEditor(root, it, onChange){
   });
   root.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{ it.type=b.dataset.type; it.customType=null; it.manual=true; commit(); });
   root.querySelectorAll('[data-tex]').forEach(b=>b.onclick=()=>{ it.texture=b.dataset.tex; it.manualTex=true;
-    it.pattern = PATTERNED.has(it.texture) && it.texture!=='estampado' ? (it.pattern?.kind===it.texture ? it.pattern : defaultPattern(it)) : null; commit(); });
+    it.pattern = null; if(PATTERNED.has(it.texture) && it.texture!=='estampado'){ const rp = resolvePattern(it); if(rp){ it.pattern = {...rp}; delete it.pattern.measured; delete it.pattern.generic; delete it.pattern.fromNote; } } commit(); });
   bindPatternEditor(root, it, commit);
   // Elegir de la paleta cambia el nombre del color; el maniquí sigue usando la tela de la foto
   root.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{ it.colorName=b.dataset.color; it.color=b.dataset.hex; commit(); });
@@ -2412,22 +2962,24 @@ function bindEditor(root, it, onChange){
 }
 // Detalle del dibujo: dirección, grosor y color de cada raya (o tamaño y colores de los cuadros)
 function patternEditorHTML(it){
-  const pt = it.pattern;
-  if(!pt || pt.kind!==it.texture) return '';
+  const pt = (it.pattern && it.pattern.kind===it.texture) ? it.pattern : resolvePattern(it);
+  const chk = patternCheck(it);
+  const prev = (it.cat==='calzado'||it.cat==='cinto') ? '' : `<div class="field"><span class="caption-1">Así se dibuja en el maniquí</span><div class="fprev">${fabricChip(it,160,72)}<span class="caption-4 muted">${pt ? cap(patternLabel(pt)) : cap(effTexture(it)||'liso')}${it.measured && it.measured.kind!=='liso' ? `<br>En la foto se ve: ${it.measured.kind==='rayas' ? 'rayas '+DIR_NAME[it.measured.dir] : 'cuadros'}` : ''}</span></div>${chk?`<span class="pcheck caption-4">${icon('ph-warning-circle')} ${chk}</span>`:''}</div>`;
+  if(!pt || pt.kind!==effTexture(it) || !PATTERNED.has(it.texture) && !pt) return prev;
   const colorSel = (attr, val, none) => `<select ${attr}>${none?`<option value="" ${!val?'selected':''}>${none}</option>`:''}${CLOTH_COLORS.map(([n])=>`<option value="${n}" ${val===n?'selected':''}>${cap(n)}</option>`).join('')}</select>`;
   const wOpts = (k, w) => ['fina','media','gruesa'].map(n=>`<button class="opt caption-1 ${W_NAME(w)===n?'on':''}" data-pw="${k}" data-v="${n}">${cap(n)}</button>`).join('');
   if(pt.kind==='cuadros') return `<div class="field pattern-ed"><span class="caption-1">Cuadros: tamaño y colores</span>
     <div class="opts">${[[6,'Chicos'],[10,'Medianos'],[16,'Grandes']].map(([v,l])=>`<button class="opt caption-1 ${pt.size===v?'on':''}" data-psize="${v}">${l}</button>`).join('')}</div>
-    <div class="pe-row">${[0,1,2].map(k=>`<label class="caption-4">Color ${k+1}${colorSel(`data-pcol="${k}"`, pt.colors[k], k?'Ninguno':null)}</label>`).join('')}</div></div>`;
+    <div class="pe-row">${[0,1,2].map(k=>`<label class="caption-4">Color ${k+1}${colorSel(`data-pcol="${k}"`, pt.colors[k], k?'Ninguno':null)}</label>`).join('')}</div></div>` + prev;
   const s1=pt.stripes[0], s2=pt.stripes[1];
   return `<div class="field pattern-ed"><span class="caption-1">Rayas: dirección, colores y grosor</span>
     <div class="opts">${Object.entries({v:'Verticales',h:'Horizontales',d:'Diagonales'}).map(([v,l])=>`<button class="opt caption-1 ${pt.dir===v?'on':''}" data-pdir="${v}">${l}</button>`).join('')}</div>
     <div class="pe-row"><label class="caption-4">Fondo${colorSel('data-pbase', pt.base, 'Sin fondo (rayas pegadas)')}</label></div>
     <div class="pe-row"><label class="caption-4">Raya 1${colorSel('data-ps="0"', s1?.c)}</label><div class="opts">${wOpts(0, s1?.w)}</div></div>
-    <div class="pe-row"><label class="caption-4">Raya 2${colorSel('data-ps="1"', s2?.c, 'Ninguna')}</label>${s2?`<div class="opts">${wOpts(1, s2.w)}</div>`:''}</div></div>`;
+    <div class="pe-row"><label class="caption-4">Raya 2${colorSel('data-ps="1"', s2?.c, 'Ninguna')}</label>${s2?`<div class="opts">${wOpts(1, s2.w)}</div>`:''}</div></div>` + prev;
 }
 function bindPatternEditor(root, it, commit){
-  const upd = fn => { it.pattern = JSON.parse(JSON.stringify(it.pattern)); fn(it.pattern); it.manualTex = true; commit(); };
+  const upd = fn => { const cur = (it.pattern && it.pattern.kind===it.texture) ? it.pattern : resolvePattern(it); it.pattern = JSON.parse(JSON.stringify(cur)); delete it.pattern.measured; delete it.pattern.generic; delete it.pattern.fromNote; fn(it.pattern); it.manualTex = true; it.patternOk = true; commit(); };
   root.querySelectorAll('[data-pdir]').forEach(b=>b.onclick=()=>upd(p=>p.dir=b.dataset.pdir));
   root.querySelectorAll('[data-psize]').forEach(b=>b.onclick=()=>upd(p=>p.size=+b.dataset.psize));
   root.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>upd(p=>{ const st=p.stripes[+b.dataset.pw]; if(st) st.w=STRIPE_W[b.dataset.v]; }));
@@ -2440,7 +2992,7 @@ function bindPatternEditor(root, it, commit){
 }
 
 // Card de corrección: trabajás sobre un borrador y nada se guarda hasta tocar Guardar
-const EDIT_FIELDS = ['cat','type','customType','customG','color','colorName','colorManual','texture','pattern','manual','manualTex','note'];
+const EDIT_FIELDS = ['cat','type','customType','customG','color','colorName','colorManual','texture','pattern','manual','manualTex','note','patternOk'];
 function reviewCard(it, inDialog){
   const el=document.createElement('article'); el.className='rcard';
   let d, askDel=false, dirty=false, saved=false;
@@ -2604,6 +3156,50 @@ function bestFor(A,B,S,C,oc){
   }
   return {best,good,top};
 }
+// Buscar algo parecido para comprar: arma la búsqueda con el tipo y el color exactos de la recomendación
+function shopQuery(it){ return `${phrase(it,false)} hombre`; }
+function shopLinks(it){
+  const q = shopQuery(it), slug = norm(q).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const ml = `https://listado.mercadolibre.com.ar/${slug}`, gs = `https://www.google.com/search?tbm=shop&gl=ar&hl=es-419&q=${encodeURIComponent(q)}`;
+  return `<div class="shop caption-2"><span class="muted">${icon('ph-magnifying-glass-plus')} Buscar algo parecido:</span>
+    <a class="btn button-sm" href="${ml}" target="_blank" rel="noopener" data-shop="ml">Mercado Libre <i class="ph ph-arrow-right"></i></a>
+    <a class="btn button-sm" href="${gs}" target="_blank" rel="noopener" data-shop="gs">Google Shopping <i class="ph ph-arrow-right"></i></a></div>`;
+}
+// ================= Ofertas aprobadas =================
+// Las busca tu Dot en tiendas de Argentina, las aprobás vos en Bridge (Revisar propuestas) y Claude las guarda en
+// data/users/<tu id>/ofertas: una parte privada de tu cuenta. Nadie más las ve, ni siquiera quien sea dueño de la página.
+let ofertas = [];
+(async()=>{
+  try{
+    if(!window.claude?.use) return;
+    const [dbx, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    if(!dbx || !user) return;
+    const id = await user.id(); if(!id) return;
+    dbx.doc(`data/users/${id}/ofertas`).onSnapshot(s=>{
+      const v = s.exists ? s.data() : null;
+      ofertas = Array.isArray(v?.items) ? v.items.filter(o=>o && typeof o==='object') : [];
+      if(currentView()==='recos') renderRecos();
+    }, ()=>{});
+  }catch(e){}
+})();
+const escO = v => String(v ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// La oferta más nueva de los últimos 30 días para esa prenda (mismo tipo y color)
+function ofertaFor(c){
+  const key = `${c.cat}|${c.type}|${c.colorName}`, lim = Date.now() - 30*86400000;
+  return ofertas.filter(o=>o.key===key && (!o.fecha || Date.parse(o.fecha) >= lim))
+    .sort((a,b)=>String(b.fecha||'').localeCompare(String(a.fecha||'')))[0] || null;
+}
+function ofertaHTML(c){
+  const o = ofertaFor(c); if(!o) return '';
+  const url = /^https:\/\//i.test(String(o.enlace||'')) ? String(o.enlace) : '';
+  const promo = o.promo && !/^sin promo$/i.test(String(o.promo).trim()) ? ` · ${escO(o.promo)}` : '';
+  const f = /^\d{4}-\d{2}-\d{2}$/.test(String(o.fecha||'')) ? new Date(o.fecha+'T12:00').toLocaleDateString('es-AR',{day:'numeric',month:'short'}) : '';
+  return `<div class="oferta"><span class="top caption-3">${icon('ph-check-circle')} Oferta que aprobaste${f?` · ${escO(f)}`:''}</span>
+    <span class="body-5"><b>${escO(o.precio)}</b> en ${escO(o.tienda)}${promo}</span>
+    ${o.detalle?`<span class="caption-2 muted">${escO(o.detalle)}</span>`:''}
+    ${o.confirmado===false?`<span class="caption-2 muted">${icon('ph-info')} El Dot no pudo confirmar el precio en la página. Revisalo antes de comprar.</span>`:''}
+    ${url?`<div class="row"><a class="btn primary button-sm" href="${escO(url)}" target="_blank" rel="noopener">Ver oferta ${icon('ph-arrow-right')}</a></div>`:''}</div>`;
+}
 function renderRecos(){
   const owned = items.filter(i=>TYPES[i.cat]), by = c => owned.filter(i=>i.cat===c);
   const wrap=$('#recoWrap');
@@ -2634,7 +3230,8 @@ function renderRecos(){
       return `<article class="reco"><div class="fig">${lookFigure(r.look.parts, r.look.parts[3], "md")}</div>
         <div class="body"><div class="row"><span class="rank caption-3">${i+1}</span><h3 class="heading-6">${cap(phrase(r.cand,false))}</h3></div>
           <ul class="body-6">${r.lines.slice(0,3).map(l=>`<li>${icon('ph-check-circle')}<span>${l}</span></li>`).join('')}</ul>
-          <p class="caption-2 muted">Su mejor look: con ${partners.length>1 ? partners.slice(0,-1).join(', ')+' y '+partners[partners.length-1] : partners[0]}.</p></div></article>`; }).join('')}</div>`
+          <p class="caption-2 muted">Su mejor look: con ${partners.length>1 ? partners.slice(0,-1).join(', ')+' y '+partners[partners.length-1] : partners[0]}.</p>
+          ${shopLinks(r.cand)}${ofertaHTML(r.cand)}</div></article>`; }).join('')}</div>`
     : `<div class="done-note">${icon('ph-check-circle')}<span class="body-5">Tu placard ya tiene los básicos. Ninguna compra suma mucho por ahora.</span></div>`}`;
   renderTips(); renderHistory();
 }
@@ -2658,11 +3255,11 @@ function renderTips(sel='#tipWrap'){
 function aiWatch(){ const iv=setInterval(()=>{ if(!aiBusy && !aiQueue.length){ clearInterval(iv); refreshCurrent(); } },800); }
 function renderHistory(){
   const rows = wornLog.slice(0,10);
-  $('#histWrap').innerHTML = !rows.length ? '' : `<div class="section-head"><h2 class="heading-4">Lo que usaste</h2><p class="body-6 muted">Solo lo que anotaste vos con Me lo pongo hoy. Desde el día siguiente esas prendas bajan un poco por unos días. Si algo está mal, borralo.</p><button class="btn button-sm danger-ghost" id="histClear">${icon('ph-trash')} Borrar todo el historial</button></div>
+  $('#histWrap').innerHTML = !rows.length ? '' : `<div class="section-head"><h2 class="heading-4">Lo que usaste</h2><p class="body-6 muted">Solo lo que anotaste vos con Me lo pongo. Desde el día siguiente esas prendas bajan un poco por unos días. Si algo está mal, borralo.</p><button class="btn button-sm danger-ghost" id="histClear">${icon('ph-trash')} Borrar todo el historial</button></div>
     <div class="history">${rows.map(e=>`<div class="hrow"><span class="d body-5">${cap(new Date(e.date+'T12:00').toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'short'}))}</span>
       ${e.ids.map(id=>items.find(i=>i.id===id)).filter(Boolean).map(i=>`<img src="${i.img}" alt="${cap(phrase(i,false))}" title="${cap(phrase(i,false))}">`).join('')}
-      <span class="caption-2 muted">${e.title||''}</span><button class="link-btn caption-3" data-hdel="${e.date}" style="margin-left:auto">${icon('ph-trash')} Borrar</button></div>`).join('')}</div>`;
-  $('#histWrap').querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{ wornLog=wornLog.filter(e=>e.date!==b.dataset.hdel); saveHist(wornLog); renderHistory(); toast('Día borrado del historial','ph-trash'); });
+      <span class="caption-2 muted">${e.title||''}</span><button class="link-btn caption-3" data-hdel="${e.at||e.date}" style="margin-left:auto">${icon('ph-trash')} Borrar</button></div>`).join('')}</div>`;
+  $('#histWrap').querySelectorAll('[data-hdel]').forEach(b=>b.onclick=()=>{ wornLog=wornLog.filter(e=>(e.at||e.date)!==b.dataset.hdel); saveHist(wornLog); renderHistory(); renderPlacard(); toast('Borrado del historial','ph-trash'); });
   const hc=$('#histClear'); if(hc) hc.onclick=()=>{ if(hc.dataset.sure){ wornLog=[]; saveHist(wornLog); renderHistory(); toast('Historial borrado','ph-trash'); } else { hc.dataset.sure='1'; hc.innerHTML=`${icon('ph-warning-circle')} Tocá de nuevo para confirmar`; } };
 }
 try{ localStorage.removeItem('outfit-mostrados'); }catch(e){}   // la penalización por "lo que te mostré" se eliminó
@@ -2727,10 +3324,10 @@ function renderCriteria(){
     ['Combinaciones de color','Blanco con beige o camel +3 · negro con azul marino −3 · negro con marrón −3.'],
     ['Calzado','Blanco +2 · marrón con pantalón azul, gris, beige, denim, celeste, blanco u oliva +4 · negro con pantalón oscuro o gris +4 · repite un tono de arriba +4 · marrón con pantalón negro −6 · calzado de color con otros colores fuertes −6.'],
     ['Cinto','Misma familia que el calzado (marrón con marrón, negro con negro) +6 · distinta familia −15 · cinto de color −4 · con calzado blanco +2.'],
-    ['Tipo de prenda','Camisa y jean +7 · chomba y chino +7 · remera, jean y zapatillas +6 · camisa, pantalón de vestir y zapato +9 · sweater con pantalón de tela +5 · jogger con zapato −12 · bermuda con zapato o botas −10 · buzo con pantalón de vestir −10 · remera con pantalón de vestir −5.'],
+    ['Tipo de prenda','Camisa y jean +7 · chomba y chino +7 · remera, jean y zapatillas +6 · camisa, pantalón de vestir y zapato +9 · suéter con pantalón de tela +5 · jogger con zapato −12 · bermuda con zapato o botas −10 · buzo con pantalón de vestir −10 · remera con pantalón de vestir −5.'],
     ['Formalidad','Prendas de formalidad muy distinta −12 · todas parecidas +4. Con una ocasión elegida, cada prenda se compara con el nivel de esa ocasión: suma hasta +16 si coincide y resta si se aleja.'],
     ['Oficina','Sobrio (un color fuerte como mucho, sin pantalón con dibujo) +4, si no −6 · jean en la oficina −4.'],
-    ['Lo que te pusiste','Solo si lo anotaste con Me lo pongo hoy: desde el día siguiente esas prendas bajan un poco por unos días.'],
+    ['Lo que te pusiste','Solo si lo anotaste con Me lo pongo: desde el día siguiente esas prendas bajan un poco por unos días.'],
   ];
   $('#criterios').innerHTML = `<div class="section-head"><h2 class="heading-4">Los criterios de Outfit IA</h2><p class="body-6 muted">Esto es exactamente lo que usa la app. No hay reglas ocultas.</p></div>
     <div class="crit">
@@ -2855,12 +3452,12 @@ const comboPiece = p => p.useMatch && p.match ? (items.find(i=>i.id===p.match.id
 function comboImprovements(parts, oc){
   const base = scoreOutfit(parts[0],parts[1],parts[2],null,oc).score, out=[];
   ['arriba','abajo','calzado'].forEach((cat,k)=>{
-    for(const it of items.filter(i=>i.cat===cat && !i.washing)){
+    for(const it of items.filter(i=>i.cat===cat && !i.washing && !isDirty(i))){
       const alt=[...parts]; alt[k]=it; const o=scoreOutfit(alt[0],alt[1],alt[2],null,oc);
       if(o.score-base>=5) out.push({k, it, o, delta:o.score-base});
     }
   });
-  for(const b of items.filter(i=>i.cat==='cinto' && !i.washing)){
+  for(const b of items.filter(i=>i.cat==='cinto' && !i.washing && !isDirty(i))){
     const o=scoreOutfit(parts[0],parts[1],parts[2],b,oc); if(o.score-base>=3) out.push({k:3, it:b, o, delta:o.score-base});
   }
   out.sort((a,b)=>b.delta-a.delta);
@@ -2947,7 +3544,7 @@ function renderConjunto(){
 
 // ================= Navegación =================
 function show(view){
-  if(!['looks','conjunto','placard','revisar','recos','como'].includes(view)) view='looks';
+  if(!['looks','conjunto','placard','revisar','recos','ayuda','como'].includes(view)) view='looks';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
   document.querySelectorAll('.links a').forEach(a=>{ a.classList.toggle('on',a.dataset.view===view); a.toggleAttribute('aria-current',a.dataset.view===view); });
   document.body.classList.remove('menu-open'); $('#menuBtn').setAttribute('aria-expanded','false');
@@ -2967,7 +3564,8 @@ function route(h){
 }
 window.addEventListener('hashchange',()=>route(location.hash.slice(1)));
 $('#menuBtn').onclick = ()=>{ const open=document.body.classList.toggle('menu-open'); $('#menuBtn').setAttribute('aria-expanded',open); $('#menuBtn').setAttribute('aria-label',open?'Cerrar menú':'Abrir menú'); };
-document.querySelector('[data-faq]').addEventListener('click',()=>setTimeout(()=>$('#faq').scrollIntoView(),50));
+document.querySelector('[data-faq]').addEventListener('click',()=>setTimeout(()=>$('#faq').scrollIntoView(),80));
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 document.querySelectorAll('#ocasion .chip').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('#ocasion .chip').forEach(x=>x.classList.toggle('on',x===c));
   ocasion=c.dataset.v; renderLooks(false);
@@ -2981,6 +3579,7 @@ $('#today').textContent = cap(new Date().toLocaleDateString('es-AR',{weekday:'lo
   const seeded = loadSeed();
   pinned.load(new Set(items.filter(i=>!i.washing).map(i=>i.id)));
   renderPlacard(); route(location.hash.slice(1));
+  Cloud.start();   // si entrás con tu cuenta, trae y guarda tu ropa en la nube (privada)
   await migrate(seeded);   // tu ropa recién traída: se vuelve a leer con la IA de esta versión
 })();
 // Ropa que viene incluida en la página (la versión de claude.ai trae tu placard del archivo local).
