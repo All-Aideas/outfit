@@ -123,6 +123,7 @@ python tools/build_artifact.py --seed freestyle-backup-AAAA-MM-DD.json
 freestyle.html            La app completa (HTML, CSS y JS en un solo archivo)
 tools/build_artifact.py   Arma la versión para claude.ai
 tools/vendor/             Íconos Phosphor (MIT), para incrustarlos
+tests/                    Pruebas (npm install una vez, después npm run qa)
 media/                    Demo en GIF y MP4
 README.md                 Este archivo
 STATUS.md                 Qué está hecho, versión por versión

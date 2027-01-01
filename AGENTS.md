@@ -9,5 +9,7 @@
 7. Publicar en producción necesita el OK de César.
 
 ## De este proyecto
-- Pruebas: todavía no hay pruebas automáticas. Para armar la versión publicable: `python tools/build_artifact.py`.
+- Pruebas: `npm install` una sola vez y después `npm run qa`. Usan el Chrome o Edge instalado y un placard inventado.
+- Función nueva: sumala a la lista «Flags de cada función», al final de `freestyle.html`.
+- Para armar la versión publicable: `python tools/build_artifact.py`.
 - Nunca subas fotos ni copias del placard. `build/` puede llevarlas adentro y está ignorado.

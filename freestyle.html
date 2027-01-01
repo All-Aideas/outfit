@@ -142,7 +142,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .menu-open .mobile-panel a:nth-child(4){transition-delay:180ms}
 .menu-open .mobile-panel a:nth-child(5){transition-delay:240ms}
 .menu-open .mobile-panel a:nth-child(6){transition-delay:300ms}
-@media (max-width:767px){
+/* Con 7 secciones la barra necesita unos 1100 px: por debajo va el menú */
+@media (max-width:1199px){
   .links{display:none}
   .menu-btn{display:block}
   .nav-bar{width:100%;justify-content:space-between;padding-left:var(--s-200);gap:var(--s-100)}
@@ -882,6 +883,38 @@ main,footer{position:relative;z-index:1}
 <script>
 document.documentElement.classList.add('js');
 
+// ================= Flags: hasta dónde llegó cada función y dónde se rompió =================
+// Los errores salen siempre en la consola; el cartel y el detalle, en localhost, abierta como archivo o con ?flags=1.
+// Se anotan nombres de funciones y tiempos, nunca fotos, notas ni prendas.
+const FLAGS = [], FLAGS_CUENTA = {};
+const verFlags = ['localhost','127.0.0.1'].includes(location.hostname) || location.protocol==='file:' || /[?&]flags=1/.test(location.search);
+function flag(nombre, estado, error, ms){
+  const donde = error?.stack ? (error.stack.match(/:\d+:\d+/)||[''])[0].slice(1) : '';
+  const f = {nombre, estado, ms, donde:donde && 'línea '+donde, error: error ? String(error.message || error.code || 'sin detalle') : ''};
+  FLAGS.push(f); if(FLAGS.length>200) FLAGS.shift();
+  if(estado==='error'){ console.error(`[FLAG] ${nombre} error @ ${f.donde}: ${f.error}`); if(verFlags) cartelFlag(f); }
+  else if(verFlags) console.debug(`[FLAG] ${nombre} ${estado}${ms!==undefined?` (${ms} ms)`:''}`);
+}
+function cartelFlag(f){
+  let c = document.getElementById('flagsCartel');
+  if(!c){ c=document.createElement('div'); c.id='flagsCartel'; c.setAttribute('role','alert'); c.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;max-width:min(480px,calc(100vw - 24px));max-height:40vh;overflow:auto;padding:12px 16px;border-radius:8px;background:#7f1d1d;color:#fff;font:14px/1.5 system-ui'; c.title='Tocá para cerrar'; c.onclick=()=>c.remove(); document.body.appendChild(c); }
+  const l=document.createElement('div'); l.textContent=`✗ ${f.nombre} @ ${f.donde}: ${f.error}`; c.appendChild(l);
+}
+// Envuelve una función: anota empezó, terminó o dónde se rompió. El error sigue su camino, así la app lo maneja igual que antes.
+function conFlag(nombre, fn){
+  return function(...args){
+    const t=performance.now(), fin=()=>flag(nombre,'ok',null,Math.round(performance.now()-t));
+    const mal=e=>{ if(!(e && e.__flag)){ flag(nombre,'error',e); try{ Object.defineProperty(e,'__flag',{value:1}); }catch(x){} } throw e; };
+    flag(nombre,'empezó');
+    try{ const r=fn.apply(this,args); if(r instanceof Promise) return r.then(v=>{ fin(); return v; }, mal); fin(); return r; }
+    catch(e){ mal(e); }
+  };
+}
+// Para las que corren miles de veces por pantalla: solo cuenta las vueltas y avisa si se rompe
+function conFlagMudo(nombre, fn){
+  return function(...args){ FLAGS_CUENTA[nombre]=(FLAGS_CUENTA[nombre]||0)+1; try{ return fn.apply(this,args); }catch(e){ if(!(e && e.__flag)){ flag(nombre,'error',e); try{ Object.defineProperty(e,'__flag',{value:1}); }catch(x){} } throw e; } };
+}
+
 // ================= Datos base =================
 const CATS = [
   {id:'arriba',  label:'Parte de arriba', icon:'ph-t-shirt'},
@@ -1049,7 +1082,7 @@ const Cloud = (()=>{
       lastSync = Date.now();
       if(changed){ renderPlacard(); renderSlots(); if(location.hash.slice(1)==='looks'||!location.hash) renderLooks(false); refreshCurrent?.(); }
       paint();
-    }catch(e){ console.warn('[sync]', e); status(e?.code==='quota_exceeded' ? 'No hay más espacio en la nube para fotos. Tu ropa sigue guardada en este dispositivo.' : 'No se pudo sincronizar ahora. Tu ropa sigue guardada en este dispositivo; reintento solo.', false); }
+    }catch(e){ flag('Sincronizar con la nube','error',e); status(e?.code==='quota_exceeded' ? 'No hay más espacio en la nube para fotos. Tu ropa sigue guardada en este dispositivo.' : 'No se pudo sincronizar ahora. Tu ropa sigue guardada en este dispositivo; reintento solo.', false); }
     finally{ busy=false; }
   }
   return {
@@ -1532,6 +1565,7 @@ Respondé solo con un array JSON, un objeto por prenda: {"i": número de prenda,
 // Qué hacer si Claude no responde: sin permiso o sin acceso, sigue la IA local; con límite de uso, se frena
 function claudeFail(e, what='estas fotos'){
   const code = e?.code || 'upstream_error';
+  if(!e?.__flag) flag('Claude · '+what,'error',e);
   if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed','images_unavailable'].includes(code)){
     claudeAI=null; claudeReady=Promise.resolve(null);
     toast(code==='not_granted' ? 'No diste permiso para usar Claude: sigo con la IA local' : 'Claude no está disponible acá: sigo con la IA local','ph-info');
@@ -1609,7 +1643,7 @@ async function runAI(){
     }
     setAI('ok','IA local lista');
   }catch(e){
-    console.warn('IA no disponible',e); aiDisabled = true; aiQueue.length = 0; clipPromise = null;
+    flag('IA local','error',e); aiDisabled = true; aiQueue.length = 0; clipPromise = null;
     setAI('off','IA sin conexión, modo manual');
     renderPlacard();
   }
@@ -1854,7 +1888,7 @@ $('#replaceInput').onchange = async e=>{
     if(!it.manualTex) it.texture = n.texture;
     if(!it.manual){ it.ai=null; queueAI(it); }
     dbPut(it); renderPlacard(); refreshCurrent(); toast('Foto reemplazada');
-  }catch(err){ toast('No se pudo leer la foto. Probá con otra imagen.','ph-warning-circle'); }
+  }catch(err){ flag('Leer foto','error',err); toast('No se pudo leer la foto. Probá con otra imagen.','ph-warning-circle'); }
 };
 async function addFiles(files, cat, typeHint){
   const imgs=[...files].filter(f=>f.type.startsWith('image/'));
@@ -1874,7 +1908,7 @@ async function addFiles(files, cat, typeHint){
       } else { items.push(it); dbPut(it); ok++; queueAI(it); lastFull=it; measureItem(it).then(()=>{ it.mv=MEASURE_V; dbPut(it); refreshCard(it); refreshCurrent(); }); }
       processing[key]--; renderPlacard();
     }
-    catch(e){ processing[key]--; renderPlacard(); console.warn(e); }
+    catch(e){ flag('Subir foto','error',e); processing[key]--; renderPlacard(); }
   }
   if(paired) setTimeout(()=>toast(`${plural(paired,'primer plano unido','primeros planos unidos')} como foto de detalle de la prenda anterior`,'ph-magnifying-glass-plus'),3400);
   if(ok) toast(cat ? `${plural(ok,'prenda guardada','prendas guardadas')}. La IA las está reconociendo.` : `${plural(ok,'foto subida','fotos subidas')}. La IA las ordena y después las confirmás en Revisar.`);
@@ -1897,7 +1931,7 @@ async function migrate(force){
         }
         if(!isGolden(it)){ it.ai = null; it.aiColorName = null; }
         it.av = ANALYSIS_V;
-      }catch(e){ it.texture = it.texture || 'liso'; }
+      }catch(e){ flag('Volver a medir una foto','error',e); it.texture = it.texture || 'liso'; }
     }
     if(TYPES[it.cat] && (!it.type || !TYPES[it.cat][it.type])) it.type = guessType(it.cat,it.color,it.texture);
     dbPut(it);
@@ -1925,7 +1959,7 @@ $('#exportBtn').onclick = async ()=>{
   const dl = window.claude?.use ? await window.claude.use('downloads').catch(()=>null) : null;
   if(dl){
     try{ await dl.save({filename:`freestyle-backup-${today()}.json`, data}); toast('Copia descargada'); }
-    catch(e){ if(e?.code!=='declined') toast('No se pudo descargar la copia acá','ph-warning-circle'); }
+    catch(e){ if(e?.code!=='declined'){ flag('Descargar copia','error',e); toast('No se pudo descargar la copia acá','ph-warning-circle'); } }
     return;
   }
   const a = document.createElement('a');
@@ -1938,6 +1972,7 @@ $('#exportBtn').onclick = async ()=>{
 $('#importBtn').onclick = ()=>{ $('#importInput').value=''; $('#importInput').click(); };
 $('#importInput').onchange = async e=>{
   const f = e.target.files[0]; if(!f) return;
+  flag('Importar copia','empezó');
   try{
     const data = JSON.parse(await f.text());
     const list = Array.isArray(data) ? data : data.items;
@@ -1951,8 +1986,9 @@ $('#importInput').onchange = async e=>{
     }
     await migrate();
     renderPlacard();
+    flag('Importar copia','ok');
     toast(`Copia importada: ${added} nuevas, ${valid.length-added} actualizadas`);
-  }catch(err){ toast('Ese archivo no es una copia de Outfit IA. Elegí el .json que exportaste.','ph-warning-circle'); }
+  }catch(err){ flag('Importar copia','error',err); toast('Ese archivo no es una copia de Outfit IA. Elegí el .json que exportaste.','ph-warning-circle'); }
 };
 
 // ================= Motor de estilo =================
@@ -2776,7 +2812,7 @@ async function rotateItem(it, which){
     it.patternOk = false; await measureItem(it); it.mv = MEASURE_V;
     dbPut(it); refreshCard(it); refreshCurrent();
     if($('#viewDlg').open && viewing.it===it) showView(which, true);
-  }catch(e){ toast('No se pudo rotar la foto','ph-warning-circle'); }
+  }catch(e){ flag('Rotar foto','error',e); toast('No se pudo rotar la foto','ph-warning-circle'); }
   finally{ rotating = false; }
 }
 const viewing = {it:null, which:-1, zoom:0};   // zoom 0 = ajustada a la pantalla; 1..3 = 2x, 3x, 5x
@@ -3361,7 +3397,7 @@ async function loadCombo(file){
     combo={canvas:c, img:c.toDataURL('image/jpeg',.85), bands:[.15,.47,.87,.99], parts:null};
     await analyzeCombo();
     comboWithClaude();
-  }catch(err){ toast('No se pudo leer la foto. Probá con otra imagen.','ph-warning-circle'); }
+  }catch(err){ flag('Leer foto','error',err); toast('No se pudo leer la foto. Probá con otra imagen.','ph-warning-circle'); }
 }
 // Conjunto con Claude: ubica hombros, cintura, tobillos y suela, reconoce cada parte y dice qué prenda tuya es
 async function comboWithClaude(){
@@ -3445,7 +3481,7 @@ async function analyzeCombo(localOnly){
       if(combo!==mine) return;   // subiste otra foto mientras analizaba
     }
     renderConjunto();
-  }catch(e){ console.warn(e); }
+  }catch(e){ flag('Leer conjunto con IA local','error',e); }
 }
 // La prenda que se usa para puntuar: la detectada en la foto, o la de tu placard si elegiste "Es esta"
 const comboPiece = p => p.useMatch && p.match ? (items.find(i=>i.id===p.match.id)||p) : p;
@@ -3547,7 +3583,7 @@ function show(view){
   if(!['looks','conjunto','placard','revisar','recos','ayuda','como'].includes(view)) view='looks';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+view));
   document.querySelectorAll('.links a').forEach(a=>{ a.classList.toggle('on',a.dataset.view===view); a.toggleAttribute('aria-current',a.dataset.view===view); });
-  document.body.classList.remove('menu-open'); $('#menuBtn').setAttribute('aria-expanded','false');
+  document.body.classList.remove('menu-open'); $('#menuBtn').setAttribute('aria-expanded','false'); $('#menuBtn').setAttribute('aria-label','Abrir menú');
   if(view==='looks'){ renderSlots(); renderLooks(false); }
   if(view==='placard') renderPlacard();
   if(view==='conjunto') renderConjunto();
@@ -3564,6 +3600,8 @@ function route(h){
 }
 window.addEventListener('hashchange',()=>route(location.hash.slice(1)));
 $('#menuBtn').onclick = ()=>{ const open=document.body.classList.toggle('menu-open'); $('#menuBtn').setAttribute('aria-expanded',open); $('#menuBtn').setAttribute('aria-label',open?'Cerrar menú':'Abrir menú'); };
+// Tocar la sección en la que ya estás no cambia la dirección: igual hay que cerrar el menú
+document.querySelectorAll('.mobile-panel a').forEach(x=>x.addEventListener('click',()=>{ if(x.hash===location.hash) show(x.hash.slice(1)); }));
 document.querySelector('[data-faq]').addEventListener('click',()=>setTimeout(()=>$('#faq').scrollIntoView(),80));
 document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
 document.querySelectorAll('#ocasion .chip').forEach(c=>c.onclick=()=>{
@@ -3573,6 +3611,19 @@ document.querySelectorAll('#ocasion .chip').forEach(c=>c.onclick=()=>{
 $('#go').onclick=()=>{ renderLooks(false); if(innerWidth<1024) $('#lookCard').scrollIntoView({behavior:'smooth',block:'start'}); };
 $('#useBelt').onchange=()=>renderLooks(false);
 $('#today').textContent = cap(new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'}));
+
+// Flags de cada función: nombre que se lee → función
+for(const [nombre, fn] of Object.entries({
+  'Abrir base':'openDB','Leer base':'dbAll','Entender tu texto':'applyDesc','Medir foto':'analyze','Abrir foto':'fileToItem','Subir fotos':'addFiles','Volver a analizar':'migrate','Traer placard incluido':'loadSeed',
+  'Preguntarle a Claude':'askClaude','Clasificar con Claude':'classifyBatchClaude','Aplicar lectura de Claude':'applyClaudeReading','Texto con Claude':'interpretTextClaude','Clasificar con IA local':'classify','Aprender de tus ejemplos':'fromExamples','Cola de IA':'runAI',
+  'Lavadero':'setWashing','Marcar limpia':'markClean','Borrar prenda':'deleteItem','Rotar foto':'rotateItem','Ver foto':'openViewer','Elegir prenda':'openPicker','Corregir prenda':'openFix','Foto de detalle':'mergeAsDetail','Cambiar foto':'replacePhoto','Buscar repetidas':'findDuplicates',
+  'Armar looks':'buildOutfits','Mostrar looks':'renderLooks','Me lo pongo':'wearLook','Deshacer uso':'unwearLast',
+  'Mostrar placard':'renderPlacard','Mostrar revisar':'renderReview','Mostrar recomendaciones':'renderRecos','Mostrar criterios':'renderCriteria','Mostrar conjunto':'renderConjunto','Cargar conjunto':'loadCombo','Analizar conjunto':'analyzeCombo','Conjunto con Claude':'comboWithClaude','Cambiar de vista':'show',
+})) window[fn] = conFlag(nombre, window[fn]);
+for(const [nombre, fn] of Object.entries({'Puntaje':'scoreOutfit','Historial en el puntaje':'applyHistory','Leer dibujo':'parsePattern','Maniquí':'mannequin','Descripción del look':'describe','Tarjeta de prenda':'itemCard'})) window[fn] = conFlagMudo(nombre, window[fn]);
+$('#exportBtn').onclick = conFlag('Descargar copia', $('#exportBtn').onclick);
+window.addEventListener('error', e=>{ if(e.error && !e.error.__flag) flag('Página','error',e.error); });
+window.addEventListener('unhandledrejection', e=>{ if(!e.reason?.__flag) flag('Página','error',e.reason || 'promesa sin respuesta'); });
 
 (async()=>{
   db=await openDB(); items=await dbAll();
@@ -3586,7 +3637,7 @@ $('#today').textContent = cap(new Date().toLocaleDateString('es-AR',{weekday:'lo
 // Se carga una sola vez y solo si todavía no tenés prendas guardadas acá.
 function loadSeed(){
   const el = document.getElementById('seed-placard'); if(!el || items.length) return false;
-  let list; try{ list = JSON.parse(el.textContent).items; }catch(e){ return false; }
+  let list; try{ list = JSON.parse(el.textContent).items; }catch(e){ flag('Traer placard incluido','error',e); return false; }
   if(!Array.isArray(list) || !list.length) return false;
   const key = 'outfit-seed-'+el.dataset.id;
   try{ if(localStorage.getItem(key)) return false; localStorage.setItem(key,'1'); }catch(e){}

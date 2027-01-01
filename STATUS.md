@@ -1,11 +1,13 @@
 # Status — Outfit IA
 
-**Última actualización:** 2026-12-25
+**Última actualización:** 2027-01-01
 **Versión publicada:** `1797806829-c8e7` (20/12/2026)
 
 **App con Claude:** https://claude.ai/artifact/WAHcqyDKHMDfTxtrnKeWr4 (privada, solo vos)
 
 ## Hecho
+- [x] **Flags y pruebas** (01/01/2027, todavía sin publicar en claude.ai): cada función importante avisa dónde empezó, dónde terminó o dónde se rompió. Se ven en la consola y, si algo falla, en un cartel (abierta como archivo, en localhost o con `?flags=1`). Las pruebas se corren con `npm run qa`.
+- [x] **Barra en tablet y menú** (01/01/2027, todavía sin publicar en claude.ai): la barra ya no se sale de la pantalla y el menú se cierra siempre.
 - [x] **Código sincronizado con lo publicado** (25/12/2026): los cambios de noviembre y diciembre se publicaron desde claude.ai y no estaban en el repo. `freestyle.html` se reconstruyó desde la versión publicada: ciclo de uso y lavado, Cómo lo uso, visor de fotos, sincronización entre dispositivos, links de compra y ofertas. `python tools/build_artifact.py` genera el mismo código que está publicado.
 - [x] **Placard incluido en la versión de Claude** (v0.13.1): `build_artifact.py --seed` mete una copia exportada en la página para que se cargue sola la primera vez. Claude completa el dibujo de las prendas ya revisadas leyendo sus notas y fotos, sin tocar las correcciones.
 - [x] **La IA es Claude, con tu cuenta** (v0.13): publicada como Artifact privado en claude.ai, la app le pregunta a Claude con tu suscripción, sin API key. Pide Opus 5.5 y, si tu plan no lo permite, responde el modelo más capaz disponible.
@@ -143,6 +145,7 @@
   - La descripción sale bien escrita.
 
 ## Pendiente / ideas
+- [ ] **Publicar en claude.ai** los cambios del 01/01/2027. Necesita el OK de César.
 - [ ] **Probar con fotos reales** y ajustar umbrales de color, textura e IA.
 - [ ] Abrigos (campera, saco) como capa extra en el maniquí.
 - [ ] Guardar looks favoritos.

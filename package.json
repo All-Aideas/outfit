@@ -1,0 +1,11 @@
+{
+  "name": "outfit-ia",
+  "private": true,
+  "description": "Pruebas de Outfit IA. La app no necesita instalar nada.",
+  "scripts": {
+    "qa": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.63.0"
+  }
+}

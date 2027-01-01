@@ -13,3 +13,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .env
+
+# Pruebas
+node_modules/
